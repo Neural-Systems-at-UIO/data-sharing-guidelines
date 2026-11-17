@@ -22,6 +22,13 @@ nav = [
     ] },
     { "Organise data" = [
       "prepare/organise-data/index.md",
+      "prepare/organise-data/give-each-folder-level-one-meaning.md",
+      "prepare/organise-data/separate-data-types-into-folders.md",
+      "prepare/organise-data/keep-raw-and-derived-data-apart.md",
+      "prepare/organise-data/name-files-as-key-value-pairs.md",
+      "prepare/organise-data/use-only-letters-digits-hyphens-and-underscores.md",
+      "prepare/organise-data/number-sequential-data-with-padded-indices.md",
+      "prepare/organise-data/structure-tabular-files-consistently.md",
     ] },
     { "Capture metadata" = [
       "prepare/capture-metadata/index.md",
