@@ -1,0 +1,12 @@
+# Site build output
+site/
+.cache/
+
+# Written by tools/render_tables.py from data/
+docs/reference/file-formats.md
+docs/reference/metadata-fields.md
+
+__pycache__/
+*.pyc
+.venv/
+.DS_Store

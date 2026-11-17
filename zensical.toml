@@ -1,0 +1,67 @@
+[project]
+site_name = "Curation guidelines"
+site_description = "Guidelines for preparing and curating a dataset for EBRAINS Data and Knowledge Services"
+repo_url = "https://github.com/Neural-Systems-at-UIO/curation-guidelines"
+repo_name = "Neural-Systems-at-UIO/curation-guidelines"
+edit_uri = "edit/main/docs/"
+
+# Work-item notes are symlinked into docs/ from a separate repository and are not part of the site.
+exclude_docs = """
+_work-items/
+"""
+
+# The order of the steps follows data/steps.yaml. A new guideline page is added to its step's list.
+nav = [
+  { "Home" = "index.md" },
+  { "Prepare" = [
+    { "Ethics and licence" = [
+      "prepare/ethics-and-licence/index.md",
+    ] },
+    { "Convert data" = [
+      "prepare/convert-data/index.md",
+    ] },
+    { "Organise data" = [
+      "prepare/organise-data/index.md",
+    ] },
+    { "Capture metadata" = [
+      "prepare/capture-metadata/index.md",
+    ] },
+  ] },
+  { "Curate" = [
+    { "Extract metadata" = [
+      "curate/extract-metadata/index.md",
+    ] },
+    { "Create openMINDS instances" = [
+      "curate/create-openminds/index.md",
+    ] },
+    { "Describe the dataset" = [
+      "curate/describe-dataset/index.md",
+    ] },
+    { "Validate" = [
+      "curate/validate/index.md",
+    ] },
+  ] },
+  { "Domains" = [
+    "domains/index.md",
+    "domains/electrophysiology.md",
+    "domains/fmri.md",
+    "domains/histology.md",
+  ] },
+  { "Reference" = [
+    "reference/glossary.md",
+    "reference/metadata-fields.md",
+    "reference/file-formats.md",
+  ] },
+]
+
+[project.theme]
+language = "en"
+features = [
+  "content.action.edit",
+  "content.code.copy",
+  "navigation.footer",
+  "navigation.indexes",
+  "navigation.tabs",
+  "navigation.top",
+  "search.highlight",
+]

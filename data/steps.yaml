@@ -1,0 +1,36 @@
+# The steps of preparing and curating a dataset, in the order they are carried out.
+#
+#   id      name of the step's folder, docs/<phase>/<id>/
+#   phase   prepare (before the dataset is submitted) or curate (after)
+#   title   heading of the step's index page
+#   skills  agent skills that carry out the step; left out when there is none
+steps:
+  - id: ethics-and-licence
+    phase: prepare
+    title: Ethics and licence
+  - id: convert-data
+    phase: prepare
+    title: Convert data
+    skills: [nwb-convert]
+  - id: organise-data
+    phase: prepare
+    title: Organise data
+  - id: capture-metadata
+    phase: prepare
+    title: Capture metadata
+  - id: extract-metadata
+    phase: curate
+    title: Extract metadata
+    skills: [openminds-extraction]
+  - id: create-openminds
+    phase: curate
+    title: Create openMINDS instances
+    skills: [openminds-extraction]
+  - id: describe-dataset
+    phase: curate
+    title: Describe the dataset
+    skills: [data-descriptor-generator]
+  - id: validate
+    phase: curate
+    title: Validate
+    skills: [dataset-audit]

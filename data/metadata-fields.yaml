@@ -1,0 +1,13 @@
+# Metadata fields a dataset should carry. One entry per field.
+#
+#   name         what the guidelines call the field
+#   description  what the field records
+#   stored_in    where a data provider records it
+#   openminds    the openMINDS property the field fills, as Type.property
+#
+# Example:
+#   - name: Sex
+#     description: Biological sex of the subject
+#     stored_in: Subject table, one row per subject
+#     openminds: Subject.biologicalSex
+fields: []

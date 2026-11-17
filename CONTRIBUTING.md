@@ -1,0 +1,49 @@
+# Contributing
+
+A guideline is one recommendation on one page. There are two ways to contribute one.
+
+## Propose a guideline in an issue
+
+Open a [new issue](https://github.com/Neural-Systems-at-UIO/curation-guidelines/issues/new/choose) and choose "Propose a guideline". The form asks for the sections of a guideline page. A maintainer writes the page from the answers.
+
+## Write the page
+
+1. Find the step the guideline belongs to: a folder under `docs/prepare/` or `docs/curate/`. `data/steps.yaml` lists the steps.
+2. Add a Markdown file to that folder, named after the recommendation in lower case with hyphens, for example `name-files-by-subject.md`. On GitHub, "Add file" in the folder view does this without a checkout.
+3. Copy [`templates/guideline.md`](templates/guideline.md) into the file and fill in every section. The heading is the recommendation as one imperative sentence.
+4. Add the file to the list of its step in the `nav` of `zensical.toml`, in the order the step's pages should be read.
+5. Open a pull request. The `Site` workflow runs `tools/check_guidelines.py` and builds the site.
+
+What a data type adds to a step goes on the data type's page under `docs/domains/`, in a section named after the step.
+
+## Write plain Markdown
+
+Use headings, paragraphs, lists, tables, links and fenced code blocks only. The agent skills and the curation platform read the Markdown files as they are, without building the site, so syntax that only the site generator understands reaches them as literal text. This rules out admonitions (`!!! note`), content tabs and include directives.
+
+State a recommendation so that it can be checked. "Use clear file names" cannot be checked; "Start every file name with the subject identifier" can.
+
+## Add a row to a table
+
+The file formats and the metadata fields are YAML lists in `data/`. Each file starts with a comment that names the keys of an entry and gives an example. Add an entry with exactly those keys. The pages under `docs/reference/` are written from these files when the site is built.
+
+## Add or rename a step
+
+Add the step to `data/steps.yaml`, create `docs/<phase>/<id>/index.md` with the step's title as its heading, and add the step to the `nav` of `zensical.toml` and to the lists in `docs/index.md` and `.github/ISSUE_TEMPLATE/propose-guideline.yml`.
+
+## Check and build locally
+
+```bash
+pip install -r requirements.txt
+```
+
+```bash
+python3 tools/check_guidelines.py
+```
+
+```bash
+python3 tools/render_tables.py
+```
+
+```bash
+zensical serve
+```

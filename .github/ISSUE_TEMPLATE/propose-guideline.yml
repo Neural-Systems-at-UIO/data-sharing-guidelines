@@ -1,0 +1,58 @@
+name: Propose a guideline
+description: Suggest a recommendation for data providers or curators, without writing the page yourself.
+title: "Guideline: "
+body:
+  - type: markdown
+    attributes:
+      value: The fields are the sections of a guideline page. Fill in what you know; a maintainer writes the page from your answers.
+  - type: dropdown
+    id: step
+    attributes:
+      label: Step
+      description: The step of preparing or curating a dataset that the guideline belongs to.
+      options:
+        - Ethics and licence
+        - Convert data
+        - Organise data
+        - Capture metadata
+        - Extract metadata
+        - Create openMINDS instances
+        - Describe the dataset
+        - Validate
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: recommendation
+    attributes:
+      label: Recommendation
+      description: What to do, stated so that a reader can tell whether a dataset follows it.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why
+      description: What a reuser, a curator or a program cannot do when the recommendation is not followed.
+    validations:
+      required: true
+  - type: textarea
+    id: applies-to
+    attributes:
+      label: Applies to
+      description: Which datasets, data types or situations, and the exceptions.
+  - type: textarea
+    id: example
+    attributes:
+      label: Example
+      description: A folder tree, file name, metadata file or record that follows the recommendation.
+  - type: textarea
+    id: counter-example
+    attributes:
+      label: Counter-example
+      description: The same case not following it, and what goes wrong.
+  - type: textarea
+    id: how-to-check
+    attributes:
+      label: How to check
+      description: What a curator or a program looks at, and what counts as a pass.

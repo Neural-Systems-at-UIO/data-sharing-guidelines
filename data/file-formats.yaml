@@ -1,0 +1,11 @@
+# File formats found in datasets. One entry per format.
+#
+#   extensions     file extensions, without the leading dot
+#   name           name of the format
+#   specification  the software that writes the format, or the specification that defines it
+#
+# Example:
+#   - extensions: [nii, nii.gz]
+#     name: NIfTI-1 Image
+#     specification: Neuroimaging volume; often BIDS-organised
+formats: []
