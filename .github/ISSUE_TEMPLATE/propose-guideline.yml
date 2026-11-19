@@ -15,6 +15,7 @@ body:
         - Convert data
         - Organise data
         - Capture metadata
+        - Share notebooks
         - Extract metadata
         - Create openMINDS instances
         - Describe the dataset
