@@ -29,8 +29,19 @@ Sending the form creates a curation ID. The curation team uses it to track the r
 
 ## After the request is accepted
 
+- The dataset is set up in the [EBRAINS curation portal](https://curation.ebrains.eu/my), where you hand in each of the following steps and write to your curator. Sign in with your EBRAINS account.
 - The dataset is assigned a storage bucket; see [Upload data](../upload-data/index.md).
 - The data provider gets access to a private space in the Knowledge Graph; see [Submit metadata](../submit-metadata/index.md).
+
+## Confirm the contact person
+
+The contact person answers the curator's questions about the dataset during curation. The [data custodian](../../reference/glossary.md#data-custodian) confirms who it is, on the step Appoint a contact person in the curation portal:
+
+1. Sign in with the EBRAINS account that is registered to the email address the portal has for the data custodian.
+2. Check the proposed contact person. If it should be someone else, say so in the note.
+3. Confirm the contact person.
+
+A data custodian without an EBRAINS account under that address writes to curation-support@ebrains.eu instead. When someone else is signed in, the step shows an email to send to the data custodian that explains both ways. The other steps can be done in the meantime.
 
 ## Many datasets, or particular needs
 
