@@ -1,37 +1,34 @@
-# Curation guidelines
+# Data sharing guidelines
 
-Guidelines for preparing a research dataset for publication through EBRAINS Data and Knowledge Services, and for curating it once it is submitted. Data providers and curators read these pages, and so do the agent skills and the curation platform that assist them.
+Guidelines for data providers: how to prepare a research dataset, and how to publish it through EBRAINS Data and Knowledge Services. The pages are written for people, and are plain enough for programs to read as well.
 
 ## Get started
 
-EBRAINS publishes data of every modality and from every species, and also models and software. To share a dataset, [request curation](prepare/request-curation/index.md); a curator then follows the dataset to its release.
+EBRAINS publishes data of every modality and from every species, and also models and software. To share a dataset, [request curation](publish/request-curation/index.md); a curator then follows the dataset to its release.
 
 Start preparing as early as possible. A dataset that is organised and documented while it is collected takes far less work to publish. For advice, write to curation-support@ebrains.eu.
 
 ## Prepare
 
-What a data provider does up to and including the submission of the dataset.
+What to do with the dataset itself. None of it needs a curation request, and most of it is easiest during the project.
 
-- [Request curation](prepare/request-curation/index.md)
 - [Ethics and licence](prepare/ethics-and-licence/index.md)
 - [Convert data](prepare/convert-data/index.md)
 - [Organise data](prepare/organise-data/index.md)
 - [Capture metadata](prepare/capture-metadata/index.md)
 - [Share notebooks](prepare/share-notebooks/index.md)
-- [Upload data](prepare/upload-data/index.md)
-- [Submit metadata](prepare/submit-metadata/index.md)
 
 Decide whether the dataset will be converted to a community standard before organising it. A standard settles part of what the other guidelines cover: BIDS prescribes the folder layout and the file names, and NWB stores the metadata inside the data file. The guidelines on organising data and capturing metadata then apply only to what the standard leaves open.
 
-## Curate
+## Publish
 
-What the curator and the data provider do once the dataset is submitted.
+The steps of the EBRAINS process, in the order they are taken.
 
-- [Extract metadata](curate/extract-metadata/index.md)
-- [Create openMINDS instances](curate/create-openminds/index.md)
-- [Describe the dataset](curate/describe-dataset/index.md)
-- [Validate](curate/validate/index.md)
-- [Preview and publish](curate/preview-and-publish/index.md)
+1. [Request curation](publish/request-curation/index.md)
+2. [Upload data](publish/upload-data/index.md)
+3. [Submit metadata](publish/submit-metadata/index.md)
+4. [Describe the dataset](publish/describe-dataset/index.md)
+5. [Preview and publish](publish/preview-and-publish/index.md)
 
 ## Models and software
 

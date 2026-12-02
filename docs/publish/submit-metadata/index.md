@@ -4,7 +4,7 @@ How a data provider hands in the metadata of a dataset: through a form, or direc
 
 **Read by:** data providers.
 
-[Capture metadata](../capture-metadata/index.md) covers what to record during the experiment. This step is about delivering it.
+[Capture metadata](../../prepare/capture-metadata/index.md) covers what to record during the experiment. This step is about delivering it.
 
 ## What is required
 

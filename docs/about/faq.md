@@ -24,7 +24,7 @@ The dataset is covered by a Creative Commons licence that you choose. The licenc
 
 ## Can I share my data before my paper is published?
 
-Yes. A dataset can be published under embargo: its description is findable and it has a citeable DOI, but the data itself is not available until the embargo ends. See [Preview and publish](../curate/preview-and-publish/index.md).
+Yes. A dataset can be published under embargo: its description is findable and it has a citeable DOI, but the data itself is not available until the embargo ends. See [Preview and publish](../publish/preview-and-publish/index.md).
 
 ## Do I lose my competitive edge if I share the data before the paper?
 

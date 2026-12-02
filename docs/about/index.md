@@ -8,7 +8,7 @@ Neuroscience data, models and software come in many forms. Curation categorises 
 
 Data, models, software, web services and metadata models are together called research products. Each kind is curated differently:
 
-- datasets by the steps under Prepare and Curate on these pages;
+- datasets by the steps under Prepare and Publish on these pages;
 - [models](../models-and-software/models.md) and [software](../models-and-software/software.md) by their own, shorter processes.
 
 ## Who does it

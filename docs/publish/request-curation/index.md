@@ -15,7 +15,7 @@ Models and software are requested in other ways; see [Models and software](../..
 ## Before the request
 
 1. [Sign up for an EBRAINS account](https://www.ebrains.eu/page/sign-up). It is free, and the sharing process cannot be completed without one.
-2. Check that the dataset can be shared ethically and legally; see [Ethics and licence](../ethics-and-licence/index.md).
+2. Check that the dataset can be shared ethically and legally; see [Ethics and licence](../../prepare/ethics-and-licence/index.md).
 3. Start preparing early. A dataset that is kept in an organised repository, with notes on how the data was acquired, takes far less work to publish. How long the process takes depends mostly on how well the data and metadata are prepared and on how quickly questions are answered.
 
 ## Send the request

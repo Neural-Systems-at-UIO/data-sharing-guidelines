@@ -1,31 +1,30 @@
-# curation-guidelines
+# data-sharing-guidelines
 
-Central guidelines for curating a dataset via EBRAINS Data & Knowledge Services: how a data provider prepares a dataset for sharing, and how a curator turns the submitted dataset into a published one.
+Guidelines for data providers who share a dataset through EBRAINS Data & Knowledge Services: how to prepare the dataset, and how to take it through the steps to publication.
 
-The guidelines are written once, for three kinds of reader:
+The guidelines are written once, for two kinds of reader:
 
 - people, who read the website built from `docs/` with [Zensical](https://zensical.org);
-- agent skills, which take the pages of the step they carry out as reference material;
-- the curation platform, which takes its guidance texts and lookup tables from the pages and from `data/`.
+- programs, which read the pages and the tables in `data/` as they are.
 
-The pages are plain Markdown and the tables are YAML, so that a skill or the platform can read the same files the website is built from.
+The pages are plain Markdown and the tables are YAML, so that a program can read the same files the website is built from.
 
 ## Layout
 
 | Path | Holds |
 |---|---|
-| `docs/prepare/` | Steps a data provider carries out up to and including the submission of the dataset, one folder per step |
-| `docs/curate/` | Steps the curator and the data provider carry out after the dataset is submitted, one folder per step |
+| `docs/prepare/` | What a data provider does with the dataset itself before sharing it, one folder per step |
+| `docs/publish/` | The steps of the EBRAINS process, from the curation request to the release, one folder per step |
 | `docs/domains/` | What a data type adds to the steps, one page per data type |
 | `docs/models-and-software/` | How models and software are shared, one page each |
 | `docs/about/` | What curation is, openMINDS, the services for published data, and frequently asked questions |
 | `docs/reference/` | The glossary, and the pages written from the tables in `data/` |
-| `data/steps.yaml` | The steps in the order they are carried out, their phase and the agent skills that carry them out |
+| `data/steps.yaml` | The steps in the order they are carried out, and their phase |
 | `data/file-formats.yaml`, `data/metadata-fields.yaml` | Tables that programs read; `tools/render_tables.py` writes their pages |
 | `templates/guideline.md` | The sections every guideline page has |
 | `tools/check_guidelines.py` | Checks the pages against the template, the step list and the `nav` of `zensical.toml` |
 
-In a step folder, `index.md` says what the step covers and who reads it, and every other page is one guideline.
+In a step folder, `index.md` is the step page: a guide that takes the reader through the step. Every other page in the folder is one guideline: a single recommendation with its reason, an example and how it is checked.
 
 ## Contributing
 

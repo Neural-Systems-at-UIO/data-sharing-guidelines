@@ -1,5 +1,5 @@
 name: Propose a guideline
-description: Suggest a recommendation for data providers or curators, without writing the page yourself.
+description: Suggest a recommendation for data providers, without writing the page yourself.
 title: "Guideline: "
 body:
   - type: markdown
@@ -9,20 +9,17 @@ body:
     id: step
     attributes:
       label: Step
-      description: The step of preparing or curating a dataset that the guideline belongs to.
+      description: The step of preparing or publishing a dataset that the guideline belongs to.
       options:
-        - Request curation
         - Ethics and licence
         - Convert data
         - Organise data
         - Capture metadata
         - Share notebooks
+        - Request curation
         - Upload data
         - Submit metadata
-        - Extract metadata
-        - Create openMINDS instances
         - Describe the dataset
-        - Validate
         - Preview and publish
         - Not sure
     validations:
