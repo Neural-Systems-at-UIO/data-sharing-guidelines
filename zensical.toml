@@ -1,6 +1,9 @@
 [project]
 site_name = "Data sharing guidelines"
 site_description = "Guidelines for preparing a dataset and publishing it through EBRAINS Data and Knowledge Services"
+# The address of the official site, which GitHub Pages serves. Pages of every other build,
+# such as a pull request preview on Read the Docs, name this address as their canonical one.
+site_url = "https://neural-systems-at-uio.github.io/data-sharing-guidelines/"
 repo_url = "https://github.com/Neural-Systems-at-UIO/data-sharing-guidelines"
 repo_name = "Neural-Systems-at-UIO/data-sharing-guidelines"
 edit_uri = "edit/main/docs/"

@@ -1,0 +1,19 @@
+# Read the Docs builds a preview of the site for every pull request.
+# The official site is the one GitHub Pages serves; see .github/workflows/site.yml.
+version: 2
+
+build:
+  os: ubuntu-26.04
+  tools:
+    python: latest
+  jobs:
+    install:
+      - pip install -r requirements.txt
+    build:
+      html:
+        - python tools/render_tables.py
+        - zensical build --clean
+    post_build:
+      # Read the Docs publishes what is in this folder.
+      - mkdir -p $READTHEDOCS_OUTPUT/html/
+      - cp --recursive site/* $READTHEDOCS_OUTPUT/html/

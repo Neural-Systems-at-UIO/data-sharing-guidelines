@@ -4,7 +4,7 @@ Guidelines for data providers who share a dataset through EBRAINS Data & Knowled
 
 The guidelines are written once, for two kinds of reader:
 
-- people, who read the website built from `docs/` with [Zensical](https://zensical.org);
+- people, who read the [website](https://neural-systems-at-uio.github.io/data-sharing-guidelines/) built from `docs/` with [Zensical](https://zensical.org);
 - programs, which read the pages and the tables in `data/` as they are.
 
 The pages are plain Markdown and the tables are YAML, so that a program can read the same files the website is built from.
