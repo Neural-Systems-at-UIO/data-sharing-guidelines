@@ -29,6 +29,10 @@ Identifiable or sensitive data is shared under restricted access:
 - Access to the data files is managed through the EBRAINS Trusted Research Environments.
 - The data custodian must comply with the [EBRAINS special terms for restricted access datasets](https://drive.ebrains.eu/f/5a9bb3bd048446ae8ef6/?dl=1).
 
+### Confirm the sharing of human data
+
+When the step Considerations for human data applies to a dataset in the [EBRAINS curation portal](https://curation.ebrains.eu/my), confirm there that the data can be shared through the EBRAINS Human Data Gateway, and that the ethics approval permits this. Data in the Human Data Gateway is under controlled access: a user requests access and agrees to its terms before downloading anything.
+
 ## Licence
 
 A dataset is published under a Creative Commons licence that the data provider chooses. The EBRAINS default is [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), which allows any use as long as the dataset is cited. The licences differ in what they allow; a provider can, for example, choose one that excludes commercial use. Whoever uses the data must cite the dataset.
