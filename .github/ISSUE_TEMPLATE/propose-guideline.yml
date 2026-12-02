@@ -11,14 +11,18 @@ body:
       label: Step
       description: The step of preparing or curating a dataset that the guideline belongs to.
       options:
+        - Request curation
         - Ethics and licence
         - Convert data
         - Organise data
         - Capture metadata
+        - Upload data
+        - Submit metadata
         - Extract metadata
         - Create openMINDS instances
         - Describe the dataset
         - Validate
+        - Preview and publish
         - Not sure
     validations:
       required: true

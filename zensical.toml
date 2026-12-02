@@ -14,6 +14,9 @@ _work-items/
 nav = [
   { "Home" = "index.md" },
   { "Prepare" = [
+    { "Request curation" = [
+      "prepare/request-curation/index.md",
+    ] },
     { "Ethics and licence" = [
       "prepare/ethics-and-licence/index.md",
     ] },
@@ -33,6 +36,12 @@ nav = [
     { "Capture metadata" = [
       "prepare/capture-metadata/index.md",
     ] },
+    { "Upload data" = [
+      "prepare/upload-data/index.md",
+    ] },
+    { "Submit metadata" = [
+      "prepare/submit-metadata/index.md",
+    ] },
   ] },
   { "Curate" = [
     { "Extract metadata" = [
@@ -47,12 +56,26 @@ nav = [
     { "Validate" = [
       "curate/validate/index.md",
     ] },
+    { "Preview and publish" = [
+      "curate/preview-and-publish/index.md",
+    ] },
+  ] },
+  { "Models and software" = [
+    "models-and-software/index.md",
+    "models-and-software/models.md",
+    "models-and-software/software.md",
   ] },
   { "Domains" = [
     "domains/index.md",
     "domains/electrophysiology.md",
     "domains/fmri.md",
     "domains/histology.md",
+  ] },
+  { "About" = [
+    "about/index.md",
+    "about/openminds.md",
+    "about/services.md",
+    "about/faq.md",
   ] },
   { "Reference" = [
     "reference/glossary.md",

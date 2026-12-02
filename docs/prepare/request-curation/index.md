@@ -1,0 +1,39 @@
+# Request curation
+
+How to ask the EBRAINS curation team to publish a dataset, and what the request contains.
+
+**Read by:** data providers.
+
+## What can be shared
+
+EBRAINS publishes data of every modality and from every species. The same request is used for a new version of a dataset that is already published.
+
+A dataset that is already published in another repository can be listed on EBRAINS as well, which gives it more exposure. [Search the Knowledge Graph](https://kg.ebrains.eu/search/?facet_type[0]=Dataset) to see what is already there.
+
+Models and software are requested in other ways; see [Models and software](../../models-and-software/index.md).
+
+## Before the request
+
+1. [Sign up for an EBRAINS account](https://www.ebrains.eu/page/sign-up). It is free, and the sharing process cannot be completed without one.
+2. Check that the dataset can be shared ethically and legally; see [Ethics and licence](../ethics-and-licence/index.md).
+3. Start preparing early. A dataset that is kept in an organised repository, with notes on how the data was acquired, takes far less work to publish. How long the process takes depends mostly on how well the data and metadata are prepared and on how quickly questions are answered.
+
+## Send the request
+
+Fill in the [EBRAINS Curation Request Form](https://nettskjema.no/a/386195). It asks for:
+
+- general information about the dataset, from which the curation team judges whether it is within the scope of EBRAINS;
+- information on ethics and regulatory compliance, from which the team judges whether EBRAINS can share the data ethically and legally.
+
+Sending the form creates a curation ID. The curation team uses it to track the request and to follow it up.
+
+## After the request is accepted
+
+- The dataset is assigned a storage bucket; see [Upload data](../upload-data/index.md).
+- The data provider gets access to a private space in the Knowledge Graph; see [Submit metadata](../submit-metadata/index.md).
+
+## Many datasets, or particular needs
+
+A researcher or group that will publish many research products regularly can agree on an adapted workflow with the curation team. Write to curation-support@ebrains.eu, also for advice on how to prepare a dataset.
+
+[Share data on ebrains.eu](https://ebrains.eu/service/share-data) gives a short overview of the process.
