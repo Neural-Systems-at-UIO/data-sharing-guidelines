@@ -21,6 +21,9 @@ steps:
   - id: capture-metadata
     phase: prepare
     title: Capture metadata
+  - id: share-notebooks
+    phase: prepare
+    title: Share notebooks
   - id: upload-data
     phase: prepare
     title: Upload data

@@ -36,6 +36,20 @@ nav = [
     { "Capture metadata" = [
       "prepare/capture-metadata/index.md",
     ] },
+    { "Share notebooks" = [
+      "prepare/share-notebooks/index.md",
+      "prepare/share-notebooks/list-only-the-packages-the-notebooks-import.md",
+      "prepare/share-notebooks/install-with-pip-unless-a-package-needs-conda.md",
+      "prepare/share-notebooks/record-the-exact-versions-in-a-lock-file.md",
+      "prepare/share-notebooks/keep-file-paths-out-of-the-notebooks.md",
+      "prepare/share-notebooks/set-the-session-in-one-parameters-cell.md",
+      "prepare/share-notebooks/tag-the-cells-that-need-a-desktop-display.md",
+      "prepare/share-notebooks/save-what-is-made-by-hand-to-a-file.md",
+      "prepare/share-notebooks/provide-a-mini-dataset.md",
+      "prepare/share-notebooks/state-how-the-notebooks-were-tested.md",
+      "prepare/share-notebooks/describe-the-notebooks-in-a-readme.md",
+      "prepare/share-notebooks/archive-the-notebooks-and-give-them-a-doi.md",
+    ] },
     { "Upload data" = [
       "prepare/upload-data/index.md",
     ] },

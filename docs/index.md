@@ -17,6 +17,7 @@ What a data provider does up to and including the submission of the dataset.
 - [Convert data](prepare/convert-data/index.md)
 - [Organise data](prepare/organise-data/index.md)
 - [Capture metadata](prepare/capture-metadata/index.md)
+- [Share notebooks](prepare/share-notebooks/index.md)
 - [Upload data](prepare/upload-data/index.md)
 - [Submit metadata](prepare/submit-metadata/index.md)
 
