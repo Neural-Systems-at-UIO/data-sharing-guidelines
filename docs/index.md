@@ -10,6 +10,7 @@ What a data provider does before the dataset is submitted.
 - [Convert data](prepare/convert-data/index.md)
 - [Organise data](prepare/organise-data/index.md)
 - [Capture metadata](prepare/capture-metadata/index.md)
+- [Share notebooks](prepare/share-notebooks/index.md)
 
 Decide whether the dataset will be converted to a community standard before organising it. A standard settles part of what the other guidelines cover: BIDS prescribes the folder layout and the file names, and NWB stores the metadata inside the data file. The guidelines on organising data and capturing metadata then apply only to what the standard leaves open.
 
