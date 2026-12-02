@@ -1,0 +1,454 @@
+/* The look of the EBRAINS Design System (https://design.ebrains.eu) on the Zensical theme. The colours, radii and
+   shadows are tokens of @ebrains/assets 0.9.1 (styles/vars.css), under the names they have there. The first part
+   applies to every page. The second part lays out the landing page, docs/index.md, inside the wrapper of
+   overrides/home.html. */
+
+/* ---- Fonts, served from docs/assets/fonts/ ---- */
+
+@font-face {
+  font-family: "Inter";
+  src: url("../assets/fonts/Inter-Light.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("../assets/fonts/IBMPlexSans-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("../assets/fonts/IBMPlexSans-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("../assets/fonts/IBMPlexMono-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---- Tokens of the design system ---- */
+
+:root {
+  --brand-black: #07140d;
+  --brand-green: #00ff9d;
+  --brand-green-dark: #00c87b;
+  --green-400: #63fb92;
+  --green-800: #007734;
+  --grey-light: #ececec;
+
+  --eds-radius-xs: 4px;
+  --eds-radius-sm: 8px;
+  --eds-radius-md: 12px;
+  --eds-radius-lg: 16px;
+  --eds-radius-pill: 9999px;
+  --eds-shadow-1: 0 1px 2px rgba(7, 20, 13, 0.06), 0 1px 3px rgba(7, 20, 13, 0.08);
+  --eds-duration-fast: 120ms;
+  --eds-font-display: "Inter", system-ui, sans-serif;
+  --eds-tracking-tight: -0.01em;
+  --eds-tracking-label: 0.06em;
+
+  /* The typefaces of the theme: IBM Plex Sans for text, IBM Plex Mono for code. Headings are set in Inter below. */
+  --md-text-font: "IBM Plex Sans";
+  --md-code-font: "IBM Plex Mono";
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --eds-duration-fast: 0ms;
+  }
+}
+
+/* Light scheme. Links are green-800, the design system's link colour on white; the brand greens have too little
+   contrast as text on white and are used for fills and lines only. */
+[data-md-color-scheme="default"] {
+  --eds-color-text-default: #07140d;
+  --eds-color-text-muted: #5f605f;
+  --eds-color-text-link: var(--green-800);
+  --eds-color-surface-raised: #ffffff;
+  --eds-color-surface-subtle: #ececec;
+  --eds-color-border-subtle: #e2e2e2;
+  --eds-color-border-default: #c9ccca;
+  --eds-color-accent-strong: var(--green-800);
+  --eb-hero-surface: var(--brand-black);
+
+  --md-default-fg-color: var(--eds-color-text-default);
+  --md-default-fg-color--light: var(--eds-color-text-muted);
+  --md-primary-fg-color: var(--brand-black);
+  --md-primary-fg-color--light: #242424;
+  --md-primary-fg-color--dark: #000000;
+  --md-primary-bg-color: #ffffff;
+  --md-accent-fg-color: var(--green-800);
+  --md-accent-fg-color--transparent: rgba(0, 119, 52, 0.08);
+  --md-typeset-a-color: var(--eds-color-text-link);
+}
+
+/* Dark scheme, on brand black. @ebrains/assets has no dark values for these tokens; the muted text and the borders
+   are the ones the design system's own site uses on dark surfaces, and links are brand green, the design system's
+   pair for green text on black. */
+[data-md-color-scheme="slate"] {
+  --eds-color-text-default: #ffffff;
+  --eds-color-text-muted: rgba(255, 255, 255, 0.7);
+  --eds-color-text-link: var(--brand-green);
+  --eds-color-surface-raised: transparent;
+  --eds-color-surface-subtle: rgba(255, 255, 255, 0.06);
+  --eds-color-border-subtle: rgba(255, 255, 255, 0.14);
+  --eds-color-border-default: rgba(255, 255, 255, 0.2);
+  --eds-color-accent-strong: var(--brand-green);
+  /* A step lighter than the page, which is brand black itself in this scheme. */
+  --eb-hero-surface: color-mix(in srgb, #ffffff 6%, var(--brand-black));
+
+  --md-default-bg-color: var(--brand-black);
+  --md-default-fg-color: rgba(255, 255, 255, 0.92);
+  --md-default-fg-color--light: var(--eds-color-text-muted);
+  --md-primary-fg-color: var(--brand-black);
+  --md-primary-bg-color: #ffffff;
+  --md-accent-fg-color: var(--brand-green);
+  --md-accent-fg-color--transparent: rgba(0, 255, 157, 0.1);
+  --md-typeset-a-color: var(--eds-color-text-link);
+  --md-code-bg-color: rgba(255, 255, 255, 0.06);
+}
+
+/* ---- Header and tabs: brand black on every page, for the negative logo ---- */
+
+.md-header,
+.md-tabs {
+  background-color: var(--brand-black);
+  color: #ffffff;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.md-header {
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.md-tabs {
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* The product lockup of the design system: the EBRAINS mark, a thin vertical rule, and the name of the site in
+   IBM Plex Sans. */
+.md-header .md-logo img {
+  width: auto;
+  height: 1.2rem;
+}
+
+.md-header__title {
+  font-weight: 400;
+}
+
+/* The theme shows the logo from this width up; below it the header starts with the menu button and has no rule. */
+@media screen and (min-width: 76.25em) {
+  .md-header__title {
+    height: 1.4rem;
+    margin-left: 0.4rem;
+    padding-left: 0.8rem;
+    border-left: 1px solid rgba(255, 255, 255, 0.3);
+    line-height: 1.4rem;
+  }
+}
+
+/* The search button sits on brand black in both schemes. */
+.md-header .md-search__button {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.md-header .md-search__button::before {
+  background-color: currentColor;
+}
+
+.md-header .md-search__button::after {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: inherit;
+}
+
+.md-tabs__link {
+  color: rgba(255, 255, 255, 0.7);
+  opacity: 1;
+}
+
+.md-tabs__link:hover,
+.md-tabs__item--active .md-tabs__link {
+  color: var(--brand-green);
+}
+
+/* ---- Typography ---- */
+
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3 {
+  color: var(--md-default-fg-color);
+  font-family: var(--eds-font-display);
+  font-weight: 300;
+  letter-spacing: var(--eds-tracking-tight);
+}
+
+.md-typeset h1 {
+  font-size: 2.25em;
+  line-height: 1.1;
+}
+
+.md-typeset h2 {
+  font-size: 1.75em;
+  line-height: 1.15;
+}
+
+.md-typeset h3 {
+  font-size: 1.375em;
+  line-height: 1.2;
+}
+
+.md-typeset h4,
+.md-typeset h5,
+.md-typeset strong,
+.md-typeset th {
+  font-weight: 600;
+}
+
+.md-typeset a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+.md-typeset a:hover {
+  color: var(--eds-color-text-link);
+  text-decoration-thickness: 2px;
+}
+
+.md-typeset .headerlink,
+.md-typeset .md-content__button {
+  text-decoration: none;
+}
+
+.md-typeset :focus-visible {
+  outline: 2px solid var(--eds-color-accent-strong);
+  outline-offset: 2px;
+}
+
+.md-typeset table:not([class]) {
+  border: 1px solid var(--eds-color-border-subtle);
+  border-radius: var(--eds-radius-md);
+}
+
+.md-typeset table:not([class]) th,
+.md-typeset table:not([class]) td {
+  border-color: var(--eds-color-border-subtle);
+}
+
+.md-typeset code {
+  border-radius: var(--eds-radius-xs);
+}
+
+.md-typeset pre > code {
+  border-radius: var(--eds-radius-sm);
+}
+
+/* ==== Landing page ==== */
+
+/* The edit link belongs to a page of running text. */
+.md-content__inner:has(.eb-home) .md-content__button {
+  display: none;
+}
+
+.eb-home > h1 .headerlink,
+.eb-home > h2 .headerlink {
+  display: none;
+}
+
+/* ---- Hero: the heading, the paragraph after it and the link to Request curation, as one brand-black panel ---- */
+
+.eb-home > h1,
+.eb-home > h1 + p,
+.eb-home > h1 + p + p:has(> a:only-child) {
+  margin: 0;
+  padding-left: clamp(1.25rem, 5vw, 3rem);
+  padding-right: clamp(1.25rem, 5vw, 3rem);
+  background-color: var(--eb-hero-surface);
+}
+
+.eb-home > h1 {
+  padding-top: clamp(2rem, 6vw, 4rem);
+  padding-bottom: 1rem;
+  border-radius: var(--eds-radius-lg) var(--eds-radius-lg) 0 0;
+  color: #ffffff;
+  font-size: clamp(2.25em, 5vw, 3.75em);
+  line-height: 1;
+  /* The glow takes its two greens from the ends of the brand gradient. Its size is in percent of the heading's
+     box, so that it has faded out above the paragraph. */
+  background-image:
+    radial-gradient(ellipse 55% 95% at 100% 0%, rgba(0, 255, 157, 0.19), transparent 100%),
+    radial-gradient(ellipse 35% 70% at 80% 0%, rgba(3, 169, 143, 0.14), transparent 100%);
+}
+
+/* The parts overlap by a pixel, so that the page does not show between them at fractional heights. */
+.eb-home > h1 + p,
+.eb-home > h1 + p + p:has(> a:only-child) {
+  margin-top: -1px;
+  padding-top: 1px;
+}
+
+.eb-home > h1 + p {
+  padding-bottom: clamp(2rem, 6vw, 3.5rem);
+  border-radius: 0 0 var(--eds-radius-lg) var(--eds-radius-lg);
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 1.25em;
+  line-height: 1.4;
+  letter-spacing: var(--eds-tracking-tight);
+}
+
+.eb-home > h1 + p:has(+ p > a:only-child) {
+  padding-bottom: 1.5rem;
+  border-radius: 0;
+}
+
+.eb-home > h1 + p + p:has(> a:only-child) {
+  padding-bottom: clamp(2rem, 6vw, 3.5rem);
+  border-radius: 0 0 var(--eds-radius-lg) var(--eds-radius-lg);
+}
+
+/* Text of the lead paragraph wraps at a readable length; the panel behind it keeps the full width. */
+.eb-home > h1 + p {
+  padding-right: max(clamp(1.25rem, 5vw, 3rem), calc(100% - 36rem));
+}
+
+/* The call to action: a pill button in brand green, the design system's fill for a button on a dark surface. */
+.eb-home > h1 + p + p > a:only-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.7em 1.4em;
+  border-radius: var(--eds-radius-pill);
+  background-color: var(--brand-green);
+  color: var(--brand-black);
+  font-weight: 600;
+  line-height: 1.1;
+  text-decoration: none;
+  transition: background-color var(--eds-duration-fast);
+}
+
+.eb-home > h1 + p + p > a:only-child::after {
+  content: "\2192";
+}
+
+.eb-home > h1 + p + p > a:only-child:hover {
+  background-color: var(--brand-green-dark);
+  color: var(--brand-black);
+}
+
+.eb-home > h1 + p + p > a:only-child:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+/* ---- Sections ---- */
+
+.eb-home > h2 {
+  margin-top: 2.2em;
+  margin-bottom: 0.4em;
+}
+
+.eb-home > h2 ~ p {
+  max-width: 44rem;
+}
+
+/* The line that introduces a set of cards. */
+.eb-home :is(#prepare, #publish) + p {
+  color: var(--eds-color-text-muted);
+}
+
+/* ---- Cards: each item of the lists under Prepare, Publish, and Models and software ---- */
+
+.eb-home :is(#prepare + p + ul, #publish + p + ol, #models-and-software + ul) {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  gap: 0.6rem;
+  margin: 1.2em 0;
+  padding: 0;
+  list-style: none;
+}
+
+.eb-home :is(#prepare + p + ul, #publish + p + ol, #models-and-software + ul) > li {
+  position: relative;
+  margin: 0;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid var(--eds-color-border-subtle);
+  border-radius: var(--eds-radius-md);
+  background-color: var(--eds-color-surface-raised);
+  transition: border-color var(--eds-duration-fast), box-shadow var(--eds-duration-fast);
+}
+
+.eb-home :is(#prepare + p + ul, #publish + p + ol, #models-and-software + ul) > li:hover {
+  border-color: var(--eds-color-accent-strong);
+  box-shadow: var(--eds-shadow-1);
+}
+
+.eb-home :is(#prepare + p + ul, #publish + p + ol, #models-and-software + ul) > li:focus-within {
+  outline: 2px solid var(--eds-color-accent-strong);
+  outline-offset: 2px;
+}
+
+.eb-home :is(#prepare + p + ul, #publish + p + ol, #models-and-software + ul) > li > p {
+  margin: 0;
+}
+
+/* The title of a card is its link, and the link covers the card. */
+.eb-home :is(#prepare + p + ul, #publish + p + ol, #models-and-software + ul) > li > p:first-child > a {
+  color: var(--md-default-fg-color);
+  font-weight: 600;
+  text-decoration: none;
+  outline: none;
+}
+
+.eb-home :is(#prepare + p + ul, #publish + p + ol, #models-and-software + ul) > li > p:first-child > a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.eb-home :is(#prepare + p + ul, #publish + p + ol, #models-and-software + ul) > li > p + p {
+  margin-top: 0.3rem;
+  color: var(--eds-color-text-muted);
+  font-size: 0.875em;
+  line-height: 1.45;
+}
+
+/* ---- Publish: the number of each step in an outlined circle, as in the design system's steps ---- */
+
+.eb-home #publish + p + ol {
+  counter-reset: eb-step;
+}
+
+.eb-home #publish + p + ol > li {
+  counter-increment: eb-step;
+}
+
+.eb-home #publish + p + ol > li::before {
+  content: counter(eb-step);
+  display: grid;
+  place-items: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  margin-bottom: 0.6rem;
+  border: 1px solid var(--md-default-fg-color);
+  border-radius: 50%;
+  font-family: var(--md-code-font), monospace;
+  font-size: 0.875em;
+}
+
+.eb-home #models-and-software + ul {
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+}
