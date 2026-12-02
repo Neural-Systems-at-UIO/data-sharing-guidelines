@@ -1,20 +1,16 @@
-# The steps of preparing and curating a dataset, in the order they are carried out.
+# The steps a data provider takes to share a dataset, in the order they are carried out.
 #
 #   id      name of the step's folder, docs/<phase>/<id>/
-#   phase   prepare (up to and including the submission of the dataset) or curate (after)
+#   phase   prepare (what is done to the dataset itself, at any time before sharing) or
+#           publish (the steps of the EBRAINS process, from the request to the release)
 #   title   heading of the step's index page
-#   skills  agent skills that carry out the step; left out when there is none
 steps:
-  - id: request-curation
-    phase: prepare
-    title: Request curation
   - id: ethics-and-licence
     phase: prepare
     title: Ethics and licence
   - id: convert-data
     phase: prepare
     title: Convert data
-    skills: [nwb-convert]
   - id: organise-data
     phase: prepare
     title: Organise data
@@ -24,28 +20,18 @@ steps:
   - id: share-notebooks
     phase: prepare
     title: Share notebooks
+  - id: request-curation
+    phase: publish
+    title: Request curation
   - id: upload-data
-    phase: prepare
+    phase: publish
     title: Upload data
   - id: submit-metadata
-    phase: prepare
+    phase: publish
     title: Submit metadata
-  - id: extract-metadata
-    phase: curate
-    title: Extract metadata
-    skills: [openminds-extraction]
-  - id: create-openminds
-    phase: curate
-    title: Create openMINDS instances
-    skills: [openminds-extraction]
   - id: describe-dataset
-    phase: curate
+    phase: publish
     title: Describe the dataset
-    skills: [data-descriptor-generator]
-  - id: validate
-    phase: curate
-    title: Validate
-    skills: [dataset-audit]
   - id: preview-and-publish
-    phase: curate
+    phase: publish
     title: Preview and publish

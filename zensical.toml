@@ -1,11 +1,11 @@
 [project]
-site_name = "Curation guidelines"
-site_description = "Guidelines for preparing and curating a dataset for EBRAINS Data and Knowledge Services"
-repo_url = "https://github.com/Neural-Systems-at-UIO/curation-guidelines"
-repo_name = "Neural-Systems-at-UIO/curation-guidelines"
+site_name = "Data sharing guidelines"
+site_description = "Guidelines for preparing a dataset and publishing it through EBRAINS Data and Knowledge Services"
+repo_url = "https://github.com/Neural-Systems-at-UIO/data-sharing-guidelines"
+repo_name = "Neural-Systems-at-UIO/data-sharing-guidelines"
 edit_uri = "edit/main/docs/"
 
-# Work-item notes are symlinked into docs/ from a separate repository and are not part of the site.
+# A folder docs/_work-items, where a checkout has one, holds notes that are not part of the site.
 exclude_docs = """
 _work-items/
 """
@@ -14,9 +14,6 @@ _work-items/
 nav = [
   { "Home" = "index.md" },
   { "Prepare" = [
-    { "Request curation" = [
-      "prepare/request-curation/index.md",
-    ] },
     { "Ethics and licence" = [
       "prepare/ethics-and-licence/index.md",
     ] },
@@ -50,28 +47,22 @@ nav = [
       "prepare/share-notebooks/describe-the-notebooks-in-a-readme.md",
       "prepare/share-notebooks/archive-the-notebooks-and-give-them-a-doi.md",
     ] },
+  ] },
+  { "Publish" = [
+    { "Request curation" = [
+      "publish/request-curation/index.md",
+    ] },
     { "Upload data" = [
-      "prepare/upload-data/index.md",
+      "publish/upload-data/index.md",
     ] },
     { "Submit metadata" = [
-      "prepare/submit-metadata/index.md",
-    ] },
-  ] },
-  { "Curate" = [
-    { "Extract metadata" = [
-      "curate/extract-metadata/index.md",
-    ] },
-    { "Create openMINDS instances" = [
-      "curate/create-openminds/index.md",
+      "publish/submit-metadata/index.md",
     ] },
     { "Describe the dataset" = [
-      "curate/describe-dataset/index.md",
-    ] },
-    { "Validate" = [
-      "curate/validate/index.md",
+      "publish/describe-dataset/index.md",
     ] },
     { "Preview and publish" = [
-      "curate/preview-and-publish/index.md",
+      "publish/preview-and-publish/index.md",
     ] },
   ] },
   { "Models and software" = [

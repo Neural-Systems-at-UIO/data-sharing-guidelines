@@ -4,7 +4,7 @@
     python3 tools/check_guidelines.py
 
 - Every step in data/steps.yaml has a folder docs/<phase>/<id>/ whose index.md has the step's title as its
-  heading, and every folder under docs/prepare/ and docs/curate/ is a listed step.
+  heading, and every folder under docs/prepare/ and docs/publish/ is a listed step.
 - Every other page in a step folder is a guideline: it has one top-level heading and the sections of
   templates/guideline.md, in the template's order. Further sections are allowed.
 - Every entry of the tables in data/ has exactly the table's columns.
@@ -28,9 +28,8 @@ TEMPLATE = ROOT / "templates" / "guideline.md"
 STEPS_FILE = ROOT / "data" / "steps.yaml"
 CONFIG_FILE = ROOT / "zensical.toml"
 EXCLUDED_DOCS = "_work-items"  # the folder `exclude_docs` of zensical.toml keeps out of the site
-PHASES = ("prepare", "curate")
+PHASES = ("prepare", "publish")
 STEP_KEYS = {"id", "phase", "title"}
-OPTIONAL_STEP_KEYS = {"skills"}
 FENCES = ("```", "~~~")
 
 
@@ -60,8 +59,8 @@ def check_steps():
     listed = set()
     for step in steps:
         keys = set(step)
-        if not STEP_KEYS <= keys or keys - STEP_KEYS - OPTIONAL_STEP_KEYS:
-            problems.append(f"data/steps.yaml: a step needs {sorted(STEP_KEYS)} and may have {sorted(OPTIONAL_STEP_KEYS)}, found {sorted(keys)}")
+        if keys != STEP_KEYS:
+            problems.append(f"data/steps.yaml: a step has exactly the keys {sorted(STEP_KEYS)}, found {sorted(keys)}")
             continue
         if step["phase"] not in PHASES:
             problems.append(f"data/steps.yaml: {step['id']} has the phase `{step['phase']}`, which must be one of {list(PHASES)}")

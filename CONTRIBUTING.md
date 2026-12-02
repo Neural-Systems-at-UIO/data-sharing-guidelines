@@ -4,11 +4,11 @@ A guideline is one recommendation on one page. There are two ways to contribute 
 
 ## Propose a guideline in an issue
 
-Open a [new issue](https://github.com/Neural-Systems-at-UIO/curation-guidelines/issues/new/choose) and choose "Propose a guideline". The form asks for the sections of a guideline page. A maintainer writes the page from the answers.
+Open a [new issue](https://github.com/Neural-Systems-at-UIO/data-sharing-guidelines/issues/new/choose) and choose "Propose a guideline". The form asks for the sections of a guideline page. A maintainer writes the page from the answers.
 
 ## Write the page
 
-1. Find the step the guideline belongs to: a folder under `docs/prepare/` or `docs/curate/`. `data/steps.yaml` lists the steps.
+1. Find the step the guideline belongs to: a folder under `docs/prepare/` or `docs/publish/`. `data/steps.yaml` lists the steps.
 2. Add a Markdown file to that folder, named after the recommendation in lower case with hyphens, for example `name-files-by-subject.md`. On GitHub, "Add file" in the folder view does this without a checkout.
 3. Copy [`templates/guideline.md`](templates/guideline.md) into the file and fill in every section. The heading is the recommendation as one imperative sentence.
 4. Add the file to the list of its step in the `nav` of `zensical.toml`, in the order the step's pages should be read.
@@ -16,9 +16,15 @@ Open a [new issue](https://github.com/Neural-Systems-at-UIO/curation-guidelines/
 
 What a data type adds to a step goes on the data type's page under `docs/domains/`, in a section named after the step.
 
+## Write a step page
+
+The `index.md` of a step folder is a guide for a person who carries out the step: numbered steps from the starting point to the result, with the commands or the choices of each, and a link to the guideline behind it. A step without guideline pages has a step page only.
+
+The guideline pages hold the reasons and the checks. Say a thing once: the step page says what to do, and links to the guideline that says why.
+
 ## Write plain Markdown
 
-Use headings, paragraphs, lists, tables, links and fenced code blocks only. The agent skills and the curation platform read the Markdown files as they are, without building the site, so syntax that only the site generator understands reaches them as literal text. This rules out admonitions (`!!! note`), content tabs and include directives.
+Use headings, paragraphs, lists, tables, links and fenced code blocks only. Programs read the Markdown files as they are, without building the site, so syntax that only the site generator understands reaches them as literal text. This rules out admonitions (`!!! note`), content tabs and include directives.
 
 State a recommendation so that it can be checked. "Use clear file names" cannot be checked; "Start every file name with the subject identifier" can.
 

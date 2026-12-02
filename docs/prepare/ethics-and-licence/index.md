@@ -14,7 +14,7 @@ Human subject data can be shared on EBRAINS when it is one of:
 
 For human data that is none of these, [get in touch with EBRAINS](https://www.ebrains.eu/contact/) to find out which options exist.
 
-Human subject data shared on EBRAINS must comply with the [GDPR](https://gdpr-info.eu/). The information needed to assess this is collected in the curation request form; see [Request curation](../request-curation/index.md).
+Human subject data shared on EBRAINS must comply with the [GDPR](https://gdpr-info.eu/). The information needed to assess this is collected in the curation request form; see [Request curation](../../publish/request-curation/index.md).
 
 ### Anonymous data
 
@@ -33,4 +33,4 @@ Identifiable or sensitive data is shared under restricted access:
 
 A dataset is published under a Creative Commons licence that the data provider chooses. The licences differ in what they allow; a provider can, for example, choose one that excludes commercial use. Whoever uses the data must cite the dataset.
 
-A provider who does not want the data to be available before an article is published can release the dataset under embargo; see [Preview and publish](../../curate/preview-and-publish/index.md).
+A provider who does not want the data to be available before an article is published can release the dataset under embargo; see [Preview and publish](../../publish/preview-and-publish/index.md).

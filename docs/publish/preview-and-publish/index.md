@@ -2,7 +2,7 @@
 
 How a curated dataset is checked by its provider and released.
 
-**Read by:** data providers and curators.
+**Read by:** data providers.
 
 ## The steps
 

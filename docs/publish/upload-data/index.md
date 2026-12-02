@@ -6,7 +6,7 @@ How to get the files of an accepted dataset into EBRAINS storage.
 
 ## Before uploading
 
-Organise the data. EBRAINS does not ask for one particular standard, but it does require that the data is organised consistently and precisely. [Organise data](../organise-data/index.md) says how. Two older documents cover the same ground:
+Organise the data. EBRAINS does not ask for one particular standard, but it does require that the data is organised consistently and precisely. [Organise data](../../prepare/organise-data/index.md) says how. Two older documents cover the same ground:
 
 - the infographic [EBRAINS Data Organisation](https://drive.ebrains.eu/lib/f5cf4964-f095-49bd-8c34-e4ffda05a497/file/ebrains-infographic-data-organisation.pdf/);
 - the [guidelines on data organization](https://drive.ebrains.eu/smart-link/25299f04-c4e5-4028-8f5f-3b8208f9a532/) on the EBRAINS Drive.
