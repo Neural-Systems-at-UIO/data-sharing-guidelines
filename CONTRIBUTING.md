@@ -34,7 +34,7 @@ The file formats and the metadata fields are YAML lists in `data/`. Each file st
 
 ## Add or rename a step
 
-Add the step to `data/steps.yaml`, create `docs/<phase>/<id>/index.md` with the step's title as its heading, and add the step to the `nav` of `zensical.toml` and to the lists in `docs/index.md` and `.github/ISSUE_TEMPLATE/propose-guideline.yml`.
+Add the step to `data/steps.yaml`, create `docs/<phase>/<id>/index.md` with the step's title as its heading, and add the step to the `nav` of `zensical.toml` and to the lists in `docs/index.md` and `.github/ISSUE_TEMPLATE/propose-guideline.yml`. In `docs/index.md` a step is a list item with its link on the first line and one indented line below it that says what the step covers; the landing page shows each item as a card.
 
 ## Check and build locally
 

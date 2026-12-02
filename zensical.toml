@@ -13,7 +13,7 @@ exclude_docs = """
 _work-items/
 """
 
-# The look of the EBRAINS Design System: its colours and fonts, and the header.
+# The look of the EBRAINS Design System: its colours and fonts, the header, and the layout of the landing page.
 extra_css = [
   "stylesheets/ebrains.css",
 ]
@@ -99,6 +99,8 @@ nav = [
 
 [project.theme]
 language = "en"
+# overrides/ holds home.html, the template of the landing page.
+custom_dir = "overrides"
 logo = "assets/ebrains-logo.svg"
 favicon = "assets/favicon.svg"
 # The fonts are served from docs/assets/fonts/, so that no page loads a file from Google Fonts.

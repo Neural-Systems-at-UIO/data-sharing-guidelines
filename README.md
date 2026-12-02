@@ -19,8 +19,9 @@ The pages are plain Markdown and the tables are YAML, so that a program can read
 | `docs/models-and-software/` | How models and software are shared, one page each |
 | `docs/about/` | What curation is, openMINDS, the services for published data, and frequently asked questions |
 | `docs/reference/` | The glossary, and the pages written from the tables in `data/` |
-| `docs/stylesheets/ebrains.css` | The look of the [EBRAINS Design System](https://design.ebrains.eu) on every page |
+| `docs/stylesheets/ebrains.css` | The look of the [EBRAINS Design System](https://design.ebrains.eu) on every page, and the layout of the landing page: the hero, and the lists under Prepare, Publish, and Models and software as cards |
 | `docs/assets/` | The EBRAINS logo, the favicon and the fonts the stylesheet loads |
+| `overrides/home.html` | The template of the landing page, `docs/index.md` |
 | `data/steps.yaml` | The steps in the order they are carried out, and their phase |
 | `data/file-formats.yaml`, `data/metadata-fields.yaml` | Tables that programs read; `tools/render_tables.py` writes their pages |
 | `templates/guideline.md` | The sections every guideline page has |
