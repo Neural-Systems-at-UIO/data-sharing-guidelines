@@ -14,9 +14,11 @@ The pages are plain Markdown and the tables are YAML, so that a skill or the pla
 
 | Path | Holds |
 |---|---|
-| `docs/prepare/` | Steps a data provider carries out before the dataset is submitted, one folder per step |
+| `docs/prepare/` | Steps a data provider carries out up to and including the submission of the dataset, one folder per step |
 | `docs/curate/` | Steps the curator and the data provider carry out after the dataset is submitted, one folder per step |
 | `docs/domains/` | What a data type adds to the steps, one page per data type |
+| `docs/models-and-software/` | How models and software are shared, one page each |
+| `docs/about/` | What curation is, openMINDS, the services for published data, and frequently asked questions |
 | `docs/reference/` | The glossary, and the pages written from the tables in `data/` |
 | `data/steps.yaml` | The steps in the order they are carried out, their phase and the agent skills that carry them out |
 | `data/file-formats.yaml`, `data/metadata-fields.yaml` | Tables that programs read; `tools/render_tables.py` writes their pages |

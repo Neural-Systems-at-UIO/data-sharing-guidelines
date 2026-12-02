@@ -1,10 +1,13 @@
 # The steps of preparing and curating a dataset, in the order they are carried out.
 #
 #   id      name of the step's folder, docs/<phase>/<id>/
-#   phase   prepare (before the dataset is submitted) or curate (after)
+#   phase   prepare (up to and including the submission of the dataset) or curate (after)
 #   title   heading of the step's index page
 #   skills  agent skills that carry out the step; left out when there is none
 steps:
+  - id: request-curation
+    phase: prepare
+    title: Request curation
   - id: ethics-and-licence
     phase: prepare
     title: Ethics and licence
@@ -21,6 +24,12 @@ steps:
   - id: share-notebooks
     phase: prepare
     title: Share notebooks
+  - id: upload-data
+    phase: prepare
+    title: Upload data
+  - id: submit-metadata
+    phase: prepare
+    title: Submit metadata
   - id: extract-metadata
     phase: curate
     title: Extract metadata
@@ -37,3 +46,6 @@ steps:
     phase: curate
     title: Validate
     skills: [dataset-audit]
+  - id: preview-and-publish
+    phase: curate
+    title: Preview and publish
