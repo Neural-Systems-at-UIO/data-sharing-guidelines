@@ -13,6 +13,11 @@ exclude_docs = """
 _work-items/
 """
 
+# The look of the EBRAINS Design System: its colours and fonts, and the header.
+extra_css = [
+  "stylesheets/ebrains.css",
+]
+
 # The order of the steps follows data/steps.yaml. A new guideline page is added to its step's list.
 nav = [
   { "Home" = "index.md" },
@@ -94,6 +99,10 @@ nav = [
 
 [project.theme]
 language = "en"
+logo = "assets/ebrains-logo.svg"
+favicon = "assets/favicon.svg"
+# The fonts are served from docs/assets/fonts/, so that no page loads a file from Google Fonts.
+font = false
 features = [
   "content.action.edit",
   "content.code.copy",
@@ -103,3 +112,21 @@ features = [
   "navigation.top",
   "search.highlight",
 ]
+
+# A page opens in the light or the dark scheme of the reader's system, and the header has a switch between the two.
+# "custom" leaves the colours of both schemes to docs/stylesheets/ebrains.css.
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+primary = "custom"
+accent = "custom"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+primary = "custom"
+accent = "custom"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to light mode"
