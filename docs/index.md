@@ -7,7 +7,7 @@ hide:
 
 # Data sharing guidelines
 
-Guidelines for data providers: how to prepare a research dataset, and how to publish it through EBRAINS Data and Knowledge Services. The pages are written for people, and are plain enough for programs to read as well.
+Guidelines for data providers: how to prepare a research dataset, and how to publish it through EBRAINS Data and Knowledge Services.
 
 [Request curation](publish/request-curation/index.md)
 
