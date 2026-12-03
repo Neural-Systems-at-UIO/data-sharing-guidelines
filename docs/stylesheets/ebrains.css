@@ -268,11 +268,11 @@
   display: none;
 }
 
-/* ---- Hero: the heading, the paragraph after it and the link to Request curation, as one brand-black panel ---- */
+/* ---- Hero: the heading, the paragraph after it and the list of links after that, as one brand-black panel ---- */
 
 .eb-home > h1,
 .eb-home > h1 + p,
-.eb-home > h1 + p + p:has(> a:only-child) {
+.md-typeset .eb-home > h1 + p + ul {
   margin: 0;
   padding-left: clamp(1.25rem, 5vw, 3rem);
   padding-right: clamp(1.25rem, 5vw, 3rem);
@@ -295,7 +295,7 @@
 
 /* The parts overlap by a pixel, so that the page does not show between them at fractional heights. */
 .eb-home > h1 + p,
-.eb-home > h1 + p + p:has(> a:only-child) {
+.md-typeset .eb-home > h1 + p + ul {
   margin-top: -1px;
   padding-top: 1px;
 }
@@ -309,12 +309,12 @@
   letter-spacing: var(--eds-tracking-tight);
 }
 
-.eb-home > h1 + p:has(+ p > a:only-child) {
+.eb-home > h1 + p:has(+ ul) {
   padding-bottom: 1.5rem;
   border-radius: 0;
 }
 
-.eb-home > h1 + p + p:has(> a:only-child) {
+.md-typeset .eb-home > h1 + p + ul {
   padding-bottom: clamp(2rem, 6vw, 3.5rem);
   border-radius: 0 0 var(--eds-radius-lg) var(--eds-radius-lg);
 }
@@ -324,31 +324,62 @@
   padding-right: max(clamp(1.25rem, 5vw, 3rem), calc(100% - 36rem));
 }
 
-/* The call to action: a pill button in brand green, the design system's fill for a button on a dark surface. */
-.eb-home > h1 + p + p > a:only-child {
+/* The list of links is a row of pill buttons. The first is the call to action, in brand green, the design system's
+   fill for a button on a dark surface. The others are outlined. The selectors of the list start with .md-typeset
+   to outweigh the theme's margins and display of lists. */
+.md-typeset .eb-home > h1 + p + ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  list-style: none;
+}
+
+.md-typeset .eb-home > h1 + p + ul > li {
+  margin: 0;
+}
+
+.md-typeset .eb-home > h1 + p + ul > li > a {
   display: inline-flex;
   align-items: center;
   gap: 0.5em;
   padding: 0.7em 1.4em;
+  border: 1px solid rgba(255, 255, 255, 0.4);
   border-radius: var(--eds-radius-pill);
-  background-color: var(--brand-green);
-  color: var(--brand-black);
+  color: #ffffff;
   font-weight: 600;
   line-height: 1.1;
   text-decoration: none;
-  transition: background-color var(--eds-duration-fast);
+  transition: background-color var(--eds-duration-fast), border-color var(--eds-duration-fast);
 }
 
-.eb-home > h1 + p + p > a:only-child::after {
+.md-typeset .eb-home > h1 + p + ul > li > a::after {
   content: "\2192";
 }
 
-.eb-home > h1 + p + p > a:only-child:hover {
+/* A link to another site, such as the request form. */
+.md-typeset .eb-home > h1 + p + ul > li > a[href^="http"]::after {
+  content: "\2197";
+}
+
+.md-typeset .eb-home > h1 + p + ul > li > a:hover {
+  border-color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.md-typeset .eb-home > h1 + p + ul > li:first-child > a {
+  border-color: var(--brand-green);
+  background-color: var(--brand-green);
+  color: var(--brand-black);
+}
+
+.md-typeset .eb-home > h1 + p + ul > li:first-child > a:hover {
+  border-color: var(--brand-green-dark);
   background-color: var(--brand-green-dark);
   color: var(--brand-black);
 }
 
-.eb-home > h1 + p + p > a:only-child:focus-visible {
+.md-typeset .eb-home > h1 + p + ul > li > a:focus-visible {
   outline: 2px solid #ffffff;
   outline-offset: 3px;
 }

@@ -9,7 +9,8 @@ hide:
 
 Guidelines for data providers: how to prepare a research dataset, and how to publish it through EBRAINS Data and Knowledge Services.
 
-[Request curation](publish/request-curation/index.md)
+- [Request curation](https://nettskjema.no/a/386195)
+- [How to request curation](publish/request-curation/index.md)
 
 ## Get started
 
