@@ -5,7 +5,7 @@
 Put a `README.md` at the top of the repository of the notebooks that says:
 
 1. which dataset the notebooks belong to, with its DOI;
-2. for each notebook: what it makes, such as "Figure 3B: cell density per region", and whether it is a batch or an interactive notebook;
+2. for each notebook: what it makes, such as "Figure 3B: cell density per region", and whether it is a batch, an interactive or a record notebook; for a record notebook, which of the files it reads are not shared;
 3. where to download the data, how large it is, and how to tell the notebooks where it is;
 4. how to install the environment, as the commands to type;
 5. how to run a notebook, and how to choose the session;
@@ -27,6 +27,7 @@ Every repository of shared notebooks.
 
 | Notebook | Type | What it makes |
 |---|---|---|
+| `notebooks/00_segment_cells.ipynb` | record | `cells.csv` of each session, from microscope images that are not part of the dataset |
 | `notebooks/01_cell_positions.ipynb` | batch | Figure 1B: cell positions of one session, coloured by cell type |
 | `notebooks/02_cells_in_region.ipynb` | batch, with napari cells | Figure 2A: cells inside a region drawn by hand |
 
@@ -51,4 +52,4 @@ The names hint at which figure a notebook makes. Nothing says which data it need
 
 ## How to check
 
-The README passes when it answers each of the seven points, and a reader who follows only the README gets one notebook to run on the mini dataset.
+The README passes when it answers each of the seven points, and a reader who follows only the README gets one notebook to run on the mini dataset, or on the dataset when the repository has no mini dataset.
