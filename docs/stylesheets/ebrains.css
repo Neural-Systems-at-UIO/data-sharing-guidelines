@@ -1,7 +1,8 @@
 /* The look of the EBRAINS Design System (https://design.ebrains.eu) on the Zensical theme. The colours, radii and
    shadows are tokens of @ebrains/assets 0.9.1 (styles/vars.css), under the names they have there. The first part
-   applies to every page. The second part lays out the landing page, docs/index.md, inside the wrapper of
-   overrides/home.html. */
+   applies to every page; its steps and code blocks follow the EBRAINS Handbook (https://handbook.ebrains.eu) and
+   take their markup from docs/javascripts/ebrains.js. The second part lays out the landing page, docs/index.md,
+   inside the wrapper of overrides/home.html. */
 
 /* ---- Fonts, served from docs/assets/fonts/ ---- */
 
@@ -44,6 +45,7 @@
   --brand-green: #00ff9d;
   --brand-green-dark: #00c87b;
   --green-400: #63fb92;
+  --green-500: #00e766;
   --green-800: #007734;
   --grey-light: #ececec;
 
@@ -83,6 +85,8 @@
   --eds-color-accent-strong: var(--green-800);
   --eb-hero-surface: var(--brand-black);
   --eb-tile-border-hover: var(--brand-black);
+  --eb-list-marker: var(--green-500);
+  --eb-external-link-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='%23007734'%3E%3Cpath d='M10 6V8H22.59L6 24.59 7.41 26 24 9.41V22h2V6H10z'/%3E%3C/svg%3E");
 
   --md-default-fg-color: var(--eds-color-text-default);
   --md-default-fg-color--light: var(--eds-color-text-muted);
@@ -93,6 +97,7 @@
   --md-accent-fg-color: var(--green-800);
   --md-accent-fg-color--transparent: rgba(0, 119, 52, 0.08);
   --md-typeset-a-color: var(--eds-color-text-link);
+  --md-code-bg-color: var(--eds-color-surface-subtle);
 }
 
 /* Dark scheme, on brand black. @ebrains/assets has no dark values for these tokens; the muted text and the borders
@@ -110,6 +115,8 @@
   /* A step lighter than the page, which is brand black itself in this scheme. */
   --eb-hero-surface: color-mix(in srgb, #ffffff 6%, var(--brand-black));
   --eb-tile-border-hover: rgba(255, 255, 255, 0.72);
+  --eb-list-marker: var(--brand-green);
+  --eb-external-link-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='%2300ff9d'%3E%3Cpath d='M10 6V8H22.59L6 24.59 7.41 26 24 9.41V22h2V6H10z'/%3E%3C/svg%3E");
 
   --md-default-bg-color: var(--brand-black);
   --md-default-fg-color: rgba(255, 255, 255, 0.92);
@@ -251,12 +258,224 @@
   border-color: var(--eds-color-border-subtle);
 }
 
-.md-typeset code {
-  border-radius: var(--eds-radius-xs);
+/* A section heading has the short green bar of the handbook above it. A step heading has its number instead. */
+.md-typeset h2 {
+  position: relative;
+  padding-top: 0.9rem;
 }
 
-.md-typeset pre > code {
+.md-typeset h2::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1.4rem;
+  height: 3px;
+  border-radius: 2px;
+  background-color: var(--brand-green);
+}
+
+/* A link to another site ends in an arrow. The arrow is a background image in the padding of the link, so that it
+   stays on the line of the link's last word and is not underlined. Its shape is Carbon's arrow-up-right icon; the
+   licence is docs/assets/icons/LICENSE-Carbon.txt. :where() keeps the rule as light as a rule for every link, so
+   that a link with a look of its own, such as a button of the landing page, overrides it. */
+.md-typeset a:where([href^="http"]:not(.md-content__button)) {
+  padding-right: 1.05em;
+  background: var(--eb-external-link-icon) right 0.2em / 0.95em no-repeat;
+}
+
+/* Bullets are arrows, as in the handbook. */
+.md-typeset ul:not([class]) {
+  list-style-type: "\2192\00a0\00a0";
+}
+
+.md-typeset ul:not([class]) > li::marker {
+  color: var(--eb-list-marker);
+}
+
+/* ---- Steps: a run of numbered h2 headings, wrapped in .eb-steps by docs/javascripts/ebrains.js. The line runs down
+   the left of the run, and the number of each step is a green circle on the line. ---- */
+
+.md-typeset .eb-steps {
+  --eb-step-circle: 1.8rem;
+  --eb-step-indent: 1.2rem;
+  margin: 1.6rem 0 1.6rem calc(var(--eb-step-circle) / 2);
+  padding-left: var(--eb-step-indent);
+  border-left: 1px solid var(--eds-color-border-default);
+}
+
+.md-typeset .eb-steps > h2 {
+  margin: 1.6rem 0 0.4rem;
+  padding-top: 0;
+  font-family: var(--md-text-font), sans-serif;
+  font-size: 1.375em;
+  font-weight: 400;
+  /* The first line is as high as the circle, which puts the number level with the title. */
+  line-height: var(--eb-step-circle);
+}
+
+.md-typeset .eb-steps > h2:first-child {
+  margin-top: 0;
+}
+
+.md-typeset .eb-steps > h2::before {
+  content: none;
+}
+
+.md-typeset .eb-steps > :last-child {
+  margin-bottom: 0;
+}
+
+.eb-step-number {
+  position: absolute;
+  top: 0;
+  /* Centred on the line: the indent, half the circle, and half the line's own pixel. */
+  left: calc(-1 * var(--eb-step-indent) - var(--eb-step-circle) / 2 - 0.5px);
+  display: grid;
+  place-items: center;
+  width: var(--eb-step-circle);
+  height: var(--eb-step-circle);
+  border-radius: 50%;
+  background-color: var(--brand-green);
+  color: var(--brand-black);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+/* The full stop after the number is left to screen readers and to copied text. */
+.eb-step-separator {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---- Code ---- */
+
+.md-typeset :not(pre) > code {
+  padding: 0.1em 0.35em;
+  border: 1px solid var(--eds-color-border-default);
   border-radius: var(--eds-radius-sm);
+}
+
+/* A code block has the look of the design system's eds-code-block in both schemes: a dark card with a top bar that
+   holds the language on the left and the copy button on the right. The colours and sizes are the component's
+   (@ebrains/components 3.3.0). */
+.md-typeset .highlight {
+  --eb-code-bar-height: 44px;
+  --eb-code-line: rgba(255, 255, 255, 0.07);
+
+  --md-code-fg-color: #cfe3d8;
+  --md-code-hl-keyword-color: #ff7b9c;
+  --md-code-hl-function-color: #9fe8ff;
+  --md-code-hl-operator-color: #9fe8ff;
+  --md-code-hl-string-color: #00ff9d;
+  --md-code-hl-number-color: #ffb87e;
+  --md-code-hl-special-color: #ffb87e;
+  --md-code-hl-constant-color: #d18fff;
+  --md-code-hl-name-color: #cfe3d8;
+  --md-code-hl-variable-color: #cfe3d8;
+  --md-code-hl-punctuation-color: #6f8579;
+  --md-code-hl-comment-color: #6f8579;
+  --md-code-hl-generic-color: #6f8579;
+
+  position: relative;
+  margin: 1em 0;
+  overflow: hidden;
+  border: 1px solid var(--eb-code-line);
+  border-radius: var(--eds-radius-md);
+  background-color: #08170f;
+}
+
+/* The language of the block. docs/javascripts/ebrains.js sets data-language; a block without it is labelled
+   "Code". */
+.md-typeset .highlight::before {
+  content: "Code";
+  position: absolute;
+  top: 11px;
+  left: 13px;
+  padding: 4px 8px;
+  border: 1px solid rgba(0, 255, 157, 0.25);
+  border-radius: var(--eds-radius-xs);
+  background-color: rgba(0, 255, 157, 0.1);
+  color: var(--brand-green);
+  font-family: var(--md-code-font), monospace;
+  font-size: 10px;
+  line-height: 1;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.md-typeset .highlight[data-language]::before {
+  content: attr(data-language);
+}
+
+/* The copy button is placed against the block, not against the pre, so that it sits in the top bar. */
+.md-typeset .highlight > pre {
+  position: static;
+  margin: 0;
+  padding-top: var(--eb-code-bar-height);
+}
+
+.md-typeset .highlight > pre > code {
+  padding: 16px 15px;
+  border-top: 1px solid var(--eb-code-line);
+  border-radius: 0;
+  background-color: transparent;
+  line-height: 1.75;
+}
+
+.md-typeset .highlight .md-code__nav {
+  top: 0;
+  right: 6px;
+  align-items: center;
+  height: var(--eb-code-bar-height);
+  padding: 0;
+  border-radius: 0;
+  background-color: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.md-typeset .highlight .md-code__button {
+  display: inline-flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: 7px;
+  width: auto;
+  height: auto;
+  padding: 5px 7px;
+  border-radius: var(--eds-radius-xs);
+  color: rgba(235, 242, 238, 0.62);
+  font-family: var(--md-code-font), monospace;
+  font-size: 10px;
+  line-height: 1;
+  letter-spacing: var(--eds-tracking-label);
+  text-transform: uppercase;
+  transition: color var(--eds-duration-fast), background-color var(--eds-duration-fast);
+}
+
+.md-typeset .highlight .md-code__button::before {
+  content: "Copy";
+}
+
+.md-typeset .highlight .md-code__button::after {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+}
+
+.md-typeset .highlight .md-code__button:is(:hover, :focus-visible) {
+  background-color: rgba(0, 255, 157, 0.08);
+  color: var(--brand-green);
+}
+
+.md-typeset .highlight :is(.c, .c1, .ch, .cm, .cs) {
+  font-style: italic;
 }
 
 /* ==== Landing page ==== */
@@ -348,6 +567,7 @@
   padding: 0.7em 1.4em;
   border: 1px solid rgba(255, 255, 255, 0.4);
   border-radius: var(--eds-radius-pill);
+  background-image: none;
   color: #ffffff;
   font-weight: 600;
   line-height: 1.1;
