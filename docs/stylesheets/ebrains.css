@@ -52,8 +52,8 @@
   --eds-radius-md: 12px;
   --eds-radius-lg: 16px;
   --eds-radius-pill: 9999px;
-  --eds-shadow-1: 0 1px 2px rgba(7, 20, 13, 0.06), 0 1px 3px rgba(7, 20, 13, 0.08);
   --eds-duration-fast: 120ms;
+  --eb-tile-duration: 200ms;
   --eds-font-display: "Inter", system-ui, sans-serif;
   --eds-tracking-tight: -0.01em;
   --eds-tracking-label: 0.06em;
@@ -66,6 +66,7 @@
 @media (prefers-reduced-motion: reduce) {
   :root {
     --eds-duration-fast: 0ms;
+    --eb-tile-duration: 0ms;
   }
 }
 
@@ -81,6 +82,7 @@
   --eds-color-border-default: #c9ccca;
   --eds-color-accent-strong: var(--green-800);
   --eb-hero-surface: var(--brand-black);
+  --eb-tile-border-hover: var(--brand-black);
 
   --md-default-fg-color: var(--eds-color-text-default);
   --md-default-fg-color--light: var(--eds-color-text-muted);
@@ -107,6 +109,7 @@
   --eds-color-accent-strong: var(--brand-green);
   /* A step lighter than the page, which is brand black itself in this scheme. */
   --eb-hero-surface: color-mix(in srgb, #ffffff 6%, var(--brand-black));
+  --eb-tile-border-hover: rgba(255, 255, 255, 0.72);
 
   --md-default-bg-color: var(--brand-black);
   --md-default-fg-color: rgba(255, 255, 255, 0.92);
@@ -400,12 +403,13 @@
   color: var(--eds-color-text-muted);
 }
 
-/* ---- Cards: each item of the lists under Prepare, Publish, and Models and software ---- */
+/* ---- Tiles: each item of the lists under Prepare, Publish, and Models and software, in the look of the link tiles of
+   the EBRAINS Handbook ---- */
 
 .eb-home :is(#prepare + p + ul, #publish + p + ol, #models-and-software + ul) {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
-  gap: 0.6rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  gap: 16px;
   margin: 1.2em 0;
   padding: 0;
   list-style: none;
@@ -414,31 +418,73 @@
 .eb-home :is(#prepare + p + ul, #publish + p + ol, #models-and-software + ul) > li {
   position: relative;
   margin: 0;
-  padding: 0.8rem 0.9rem;
+  padding: 22px 22px 20px;
   border: 1px solid var(--eds-color-border-subtle);
-  border-radius: var(--eds-radius-md);
+  border-radius: var(--eds-radius-lg);
   background-color: var(--eds-color-surface-raised);
-  transition: border-color var(--eds-duration-fast), box-shadow var(--eds-duration-fast);
+  transition-property: border-color, box-shadow, transform;
+  transition-duration: var(--eb-tile-duration);
+}
+
+/* The square holds the icon of a tile, or the number of a step. */
+.eb-home :is(#prepare + p + ul, #publish + p + ol, #models-and-software + ul) > li::before {
+  content: "";
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 16px;
+  border-radius: 10px;
+  background-color: var(--eds-color-surface-subtle);
+  color: var(--md-default-fg-color);
+  font-family: var(--md-code-font), monospace;
+  font-size: 16px;
+  transition: background-color var(--eb-tile-duration), color var(--eb-tile-duration);
+}
+
+.eb-home :is(#prepare + p + ul, #publish + p + ol, #models-and-software + ul) > li::after {
+  content: "\2192";
+  position: absolute;
+  top: 22px;
+  right: 22px;
+  color: var(--eds-color-text-muted);
+  font-size: 18px;
+  line-height: 1;
+  transition: transform var(--eb-tile-duration), color var(--eb-tile-duration);
 }
 
 .eb-home :is(#prepare + p + ul, #publish + p + ol, #models-and-software + ul) > li:hover {
-  border-color: var(--eds-color-accent-strong);
-  box-shadow: var(--eds-shadow-1);
+  border-color: var(--eb-tile-border-hover);
+  box-shadow: 0 10px 30px -18px rgba(7, 20, 13, 0.35);
+  transform: translateY(-2px);
+}
+
+.eb-home :is(#prepare + p + ul, #publish + p + ol, #models-and-software + ul) > li:is(:hover, :focus-within)::before {
+  background-color: var(--brand-green);
+  color: var(--brand-black);
+}
+
+.eb-home :is(#prepare + p + ul, #publish + p + ol, #models-and-software + ul) > li:hover::after {
+  color: var(--md-default-fg-color);
+  transform: translateX(3px);
 }
 
 .eb-home :is(#prepare + p + ul, #publish + p + ol, #models-and-software + ul) > li:focus-within {
-  outline: 2px solid var(--eds-color-accent-strong);
-  outline-offset: 2px;
+  outline: 2px solid var(--md-default-fg-color);
+  outline-offset: 3px;
 }
 
 .eb-home :is(#prepare + p + ul, #publish + p + ol, #models-and-software + ul) > li > p {
   margin: 0;
 }
 
-/* The title of a card is its link, and the link covers the card. */
+/* The title of a tile is its link, and the link covers the tile. */
 .eb-home :is(#prepare + p + ul, #publish + p + ol, #models-and-software + ul) > li > p:first-child > a {
   color: var(--md-default-fg-color);
-  font-weight: 600;
+  font-size: 19px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: var(--eds-tracking-tight);
   text-decoration: none;
   outline: none;
 }
@@ -451,13 +497,58 @@
 }
 
 .eb-home :is(#prepare + p + ul, #publish + p + ol, #models-and-software + ul) > li > p + p {
-  margin-top: 0.3rem;
+  margin-top: 8px;
   color: var(--eds-color-text-muted);
-  font-size: 0.875em;
-  line-height: 1.45;
+  font-size: 14px;
+  line-height: 1.55;
 }
 
-/* ---- Publish: the number of each step in an outlined circle, as in the design system's steps ---- */
+/* ---- Icons of the tiles, in the middle of the square. An icon belongs to the page its tile links to; a tile of
+   another page has the document icon. ---- */
+
+.eb-home :is(#prepare + p + ul, #models-and-software + ul) > li > p:first-child > a::before {
+  content: "";
+  position: absolute;
+  top: 32px;
+  left: 32px;
+  width: 20px;
+  height: 20px;
+  background-color: var(--md-default-fg-color);
+  -webkit-mask: var(--eb-tile-icon) center / contain no-repeat;
+  mask: var(--eb-tile-icon) center / contain no-repeat;
+  transition: background-color var(--eb-tile-duration);
+  --eb-tile-icon: url("../assets/icons/document.svg");
+}
+
+.eb-home :is(#prepare + p + ul, #models-and-software + ul) > li:is(:hover, :focus-within) > p:first-child > a::before {
+  background-color: var(--brand-black);
+}
+
+.eb-home :is(#prepare + p + ul, #models-and-software + ul) > li > p:first-child > a[href*="/convert-data/"]::before {
+  --eb-tile-icon: url("../assets/icons/replicate.svg");
+}
+
+.eb-home :is(#prepare + p + ul, #models-and-software + ul) > li > p:first-child > a[href*="/organise-data/"]::before {
+  --eb-tile-icon: url("../assets/icons/folder.svg");
+}
+
+.eb-home :is(#prepare + p + ul, #models-and-software + ul) > li > p:first-child > a[href*="/capture-metadata/"]::before {
+  --eb-tile-icon: url("../assets/icons/edit.svg");
+}
+
+.eb-home :is(#prepare + p + ul, #models-and-software + ul) > li > p:first-child > a[href*="/share-notebooks/"]::before {
+  --eb-tile-icon: url("../assets/icons/book.svg");
+}
+
+.eb-home :is(#prepare + p + ul, #models-and-software + ul) > li > p:first-child > a[href*="/models/"]::before {
+  --eb-tile-icon: url("../assets/icons/activity.svg");
+}
+
+.eb-home :is(#prepare + p + ul, #models-and-software + ul) > li > p:first-child > a[href*="/software/"]::before {
+  --eb-tile-icon: url("../assets/icons/code.svg");
+}
+
+/* ---- Publish: the number of each step ---- */
 
 .eb-home #publish + p + ol {
   counter-reset: eb-step;
@@ -469,17 +560,4 @@
 
 .eb-home #publish + p + ol > li::before {
   content: counter(eb-step);
-  display: grid;
-  place-items: center;
-  width: 1.7rem;
-  height: 1.7rem;
-  margin-bottom: 0.6rem;
-  border: 1px solid var(--md-default-fg-color);
-  border-radius: 50%;
-  font-family: var(--md-code-font), monospace;
-  font-size: 0.875em;
-}
-
-.eb-home #models-and-software + ul {
-  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
 }

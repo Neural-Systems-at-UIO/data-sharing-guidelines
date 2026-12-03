@@ -19,8 +19,8 @@ The pages are plain Markdown and the tables are YAML, so that a program can read
 | `docs/models-and-software/` | How models and software are shared, one page each |
 | `docs/about/` | What curation is, openMINDS, the services for published data, and frequently asked questions |
 | `docs/reference/` | The glossary, and the pages written from the tables in `data/` |
-| `docs/stylesheets/ebrains.css` | The look of the [EBRAINS Design System](https://design.ebrains.eu) on every page, and the layout of the landing page: the hero, and the lists under Prepare, Publish, and Models and software as cards |
-| `docs/assets/` | The EBRAINS logo, the favicon and the fonts the stylesheet loads |
+| `docs/stylesheets/ebrains.css` | The look of the [EBRAINS Design System](https://design.ebrains.eu) on every page, and the layout of the landing page: the hero, and the lists under Prepare, Publish, and Models and software as tiles like those of the [EBRAINS Handbook](https://handbook.ebrains.eu) |
+| `docs/assets/` | The EBRAINS logo, the favicon, and the fonts and icons the stylesheet loads |
 | `overrides/home.html` | The template of the landing page, `docs/index.md` |
 | `data/steps.yaml` | The steps in the order they are carried out, and their phase |
 | `data/file-formats.yaml`, `data/metadata-fields.yaml` | Tables that programs read; `tools/render_tables.py` writes their pages |
@@ -37,7 +37,8 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for how to propose or write a guideline a
 
 [Creative Commons Attribution 4.0 International](LICENSE) (CC BY 4.0).
 
-The files in `docs/assets/` are not covered by that licence. They are unchanged copies:
+The files in `docs/assets/` are not covered by that licence:
 
-- `ebrains-logo.svg` is the negative variant of the EBRAINS logo from `@ebrains/svgs` 0.9.0, which licenses its logos under [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/). `favicon.svg` is from `@ebrains/assets` 0.9.1.
-- The fonts in `fonts/` are Inter and IBM Plex, as shipped in `@ebrains/assets` 0.9.1. Both are licensed under the SIL Open Font License 1.1; the licence texts are in the same folder.
+- `ebrains-logo.svg` is an unchanged copy of the negative variant of the EBRAINS logo from `@ebrains/svgs` 0.9.0, which licenses its logos under [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/). `favicon.svg` is an unchanged copy from `@ebrains/assets` 0.9.1.
+- The fonts in `fonts/` are unchanged copies of Inter and IBM Plex, as shipped in `@ebrains/assets` 0.9.1. Both are licensed under the SIL Open Font License 1.1; the licence texts are in the same folder.
+- The icons in `icons/` are [Carbon](https://carbondesignsystem.com) icons, with the shapes that `@ebrains/components` 3.2.0 ships, written as SVG files. Carbon is licensed under the Apache License 2.0; the licence text is in the same folder.
