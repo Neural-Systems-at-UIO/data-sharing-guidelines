@@ -34,7 +34,7 @@ The form takes about 15 minutes, and what you enter can be adjusted later. For a
 
 For a new version of a published dataset, have its DOI or URL ready, and a summary of what is new.
 
-The licence does not have to be chosen yet, but it is good to think about it early; see [Licence](../../prepare/ethics-and-licence/index.md#licence).
+The licence does not have to be chosen yet, but it is good to think about it early. The EBRAINS default is CC BY 4.0; see [Licence](../../prepare/ethics-and-licence/index.md#licence).
 
 ## Send the request
 
