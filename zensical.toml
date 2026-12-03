@@ -17,6 +17,10 @@ _work-items/
 extra_css = [
   "stylesheets/ebrains.css",
 ]
+# Marks up what the stylesheet cannot reach by itself: the numbered steps of a guide and the language of a code block.
+extra_javascript = [
+  "javascripts/ebrains.js",
+]
 
 # The order of the steps follows data/steps.yaml. A new guideline page is added to its step's list.
 nav = [
