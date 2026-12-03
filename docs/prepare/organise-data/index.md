@@ -37,7 +37,7 @@ data/
 
 Write the path of every file into a text file. On macOS and Linux, in the top folder of the dataset:
 
-```
+```bash
 find . -type f > files.txt
 ```
 
@@ -198,7 +198,7 @@ Go through your own result with these questions. Each guideline has the full che
 
 1. **Characters.** Does any name hold a character other than letters, digits, the hyphen, the underscore and the period? On macOS and Linux this lists such names, and should print nothing:
 
-    ```
+    ```bash
     find . -name '*[!A-Za-z0-9_.-]*'
     ```
 

@@ -19,13 +19,13 @@ The steps use the [notebook-sharing-template](https://github.com/ehennestad/note
 
 ## 1. Create the repository
 
-```
+```bash
 uvx copier copy gh:ehennestad/notebook-sharing-template my-dataset-notebooks
 ```
 
 Answer the questions. Choose `pip` for the environment unless you already know that a package you need is on conda only; step 3 tells you how to find out. Say yes to the napari example if your notebooks open a napari viewer.
 
-```
+```bash
 cd my-dataset-notebooks
 git init
 ```
@@ -46,7 +46,7 @@ Do not paste the output of `pip freeze` or `conda env export`. Those list every 
 
 Then install into a fresh environment:
 
-```
+```bash
 python -m venv .venv
 source .venv/bin/activate        # on Windows: .venv\Scripts\activate
 python -m pip install -r requirements.txt
@@ -114,7 +114,7 @@ Guideline: [Provide a mini dataset that the notebooks run on](provide-a-mini-dat
 
 ## 8. Check the notebooks
 
-```
+```bash
 python tools/check_notebooks.py
 ```
 
@@ -122,7 +122,7 @@ This checks the tags and types of steps 5 and 6 and imports every package the no
 
 ## 9. Run the notebooks on the mini dataset
 
-```
+```bash
 python tools/run_notebooks.py --data-root mini_data
 ```
 
@@ -130,7 +130,7 @@ Every batch notebook is run from the first cell to the last, without the cells t
 
 ## 10. Write the lock file
 
-```
+```bash
 uv pip compile requirements.txt --universal --python-version 3.12 -o requirements-lock.txt
 ```
 
@@ -159,7 +159,7 @@ Guideline: [State how the notebooks were tested](state-how-the-notebooks-were-te
 
 Before you publish, run every batch notebook once on the full dataset:
 
-```
+```bash
 python tools/run_notebooks.py --level 3 --log
 ```
 

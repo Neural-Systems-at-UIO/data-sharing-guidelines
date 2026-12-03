@@ -33,7 +33,7 @@ cells = load_session(SESSION)
 
 Run for another session:
 
-```
+```bash
 papermill notebooks/01_cell_positions.ipynb executed/01_cell_positions.ipynb -p SESSION session-02
 ```
 

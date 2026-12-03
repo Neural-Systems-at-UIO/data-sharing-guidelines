@@ -25,7 +25,7 @@ sessions.csv
 
 `sessions.csv` gives `session-01` as the folder of the session `session-01`, for the mini dataset and the dataset alike.
 
-```
+```bash
 NOTEBOOK_DATA_ROOT=mini_data jupyter lab
 ```
 

@@ -6,7 +6,7 @@ Commit a lock file next to the environment file. A lock file is written by a too
 
 - With pip, `requirements-lock.txt`, written by uv from `requirements.txt`:
 
-  ```
+  ```bash
   uv pip compile requirements.txt --universal --python-version 3.12 -o requirements-lock.txt
   ```
 
@@ -38,7 +38,7 @@ pywin32==312 ; sys_platform == 'win32'
 
 ## Counter-example
 
-```
+```bash
 pip freeze > requirements-lock.txt
 ```
 
