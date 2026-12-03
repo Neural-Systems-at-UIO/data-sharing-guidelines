@@ -18,6 +18,24 @@ Models and software are requested in other ways; see [Models and software](../..
 2. Check that the dataset can be shared ethically and legally; see [Ethics and licence](../../prepare/ethics-and-licence/index.md).
 3. Start preparing early. A dataset that is kept in an organised repository, with notes on how the data was acquired, takes far less work to publish. How long the process takes depends mostly on how well the data and metadata are prepared and on how quickly questions are answered.
 
+## What to have ready
+
+The form takes about 15 minutes, and what you enter can be adjusted later. For a dataset it asks for:
+
+- **The contact person:** name and email address of the person who answers the curation team's questions.
+- **The data custodian:** name, email address, institution and country. This is usually the group leader or the principal investigator; see the [glossary](../../reference/glossary.md#data-custodian).
+- **The principal investigator** of the research group the dataset comes from.
+- **The dataset:** a preliminary title without abbreviations, a brief summary, the species, and whether the data collection is finished.
+- **Ethics approval,** for data from humans or animals: the authority that gave it, the country, the approval number, and the approval documents.
+- **For human data, also** the data protection information notice, the template of the consent form if there is one, whether the subjects consented to sharing, and the legal basis for processing the data under the GDPR.
+- **Publications:** the DOIs of articles that describe the data and of repositories that hold it already, and the journal you plan to submit to.
+- **When the data may become public:** as soon as curation is complete, or after an embargo of at most six months, with a reason.
+- **Size and standards:** an estimate of the storage the data needs, and the data or metadata standards you used, such as BIDS or NWB.
+
+For a new version of a published dataset, have its DOI or URL ready, and a summary of what is new.
+
+The licence does not have to be chosen yet, but it is good to think about it early; see [Licence](../../prepare/ethics-and-licence/index.md#licence).
+
 ## Send the request
 
 Fill in the [EBRAINS Curation Request Form](https://nettskjema.no/a/386195). It asks for:

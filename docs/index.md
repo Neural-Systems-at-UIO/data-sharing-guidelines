@@ -10,7 +10,7 @@ hide:
 Guidelines for data providers: how to prepare a research dataset, and how to publish it through EBRAINS Data and Knowledge Services.
 
 - [Request curation](https://nettskjema.no/a/386195)
-- [How to request curation](publish/request-curation/index.md)
+- [Before you request](publish/request-curation/index.md)
 
 ## Get started
 
@@ -24,7 +24,7 @@ What to do with the dataset itself. None of it needs a curation request, and mos
 
 - [Ethics and licence](prepare/ethics-and-licence/index.md)
 
-    Ethics approval, consent and de-identification for human data, and a licence for the dataset.
+    Ethics approval, consent and de-identification for human data, and the choice of a licence.
 
 - [Convert data](prepare/convert-data/index.md)
 

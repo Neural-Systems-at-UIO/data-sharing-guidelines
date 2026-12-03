@@ -1,6 +1,6 @@
 # Ethics and licence
 
-What a data provider must have in place before a curation request is approved: ethics approval, consent and de-identification for human data, and a licence for the dataset.
+What a data provider must have in place before a curation request is approved: ethics approval, and consent and de-identification for human data. The page also covers the licence, which is chosen later, when the metadata is submitted.
 
 **Read by:** data providers.
 
@@ -32,5 +32,13 @@ Identifiable or sensitive data is shared under restricted access:
 ## Licence
 
 A dataset is published under a Creative Commons licence that the data provider chooses. The licences differ in what they allow; a provider can, for example, choose one that excludes commercial use. Whoever uses the data must cite the dataset.
+
+The [EBRAINS Data Provision Protocol, version 1.1](https://strapi-prod.sos-ch-dk-2.exo.io/EBRAINS_Data_Provision_Protocol_dfe0dcb104.pdf) of November 2021, accepts every Creative Commons licence except those that do not allow derivatives (ND). Creative Commons licences do not apply to pseudonymised data that is shared through the EBRAINS Human Data Gateway; a Data Use Agreement applies instead.
+
+To choose a licence:
+
+- The [Creative Commons licence chooser](https://creativecommons.org/chooser/) asks a few questions and names the licence that fits.
+- The [Creative Commons page on its licences](https://creativecommons.org/cc-licenses/) explains what each one allows.
+- OpenAIRE's guide [How do I license my research data](https://www.openaire.eu/how-do-i-license-my-research-data) covers what is particular to research data.
 
 A provider who does not want the data to be available before an article is published can release the dataset under embargo; see [Preview and publish](../../publish/preview-and-publish/index.md).
