@@ -17,6 +17,42 @@ You need:
 
 The steps use the [notebook-sharing-template](https://github.com/ehennestad/notebook-sharing-template), which creates the repository with the files the steps refer to. The template repository is private at present; ask the curation team for access.
 
+## With one or two notebooks
+
+Take this route when the repository will hold one or two notebooks. It does without the template, and so without the module `notebooks/dataset.py`, the configuration files, the mini dataset and the workflow of the steps below. Nothing tests the notebooks automatically on this route. When there are more notebooks, start at step 1.
+
+1. Put the notebooks in a git repository, in one folder such as `notebooks/`, together with the modules they import.
+
+2. Write `requirements.txt` by hand: the packages the notebooks import, and `jupyterlab`, `ipykernel` and `papermill`, each with a lower bound such as `pandas>=2.2`. Install it into a fresh environment with the commands of step 3. Remove every line of a cell that installs a package, such as `%pip install`. Guidelines: [List only the packages the notebooks import](list-only-the-packages-the-notebooks-import.md), [Install with pip unless a package needs conda](install-with-pip-unless-a-package-needs-conda.md).
+
+3. In each notebook, set the folders in one code cell near the top, together with the session if the notebook works on one session at a time, and give that cell the tag `parameters` as in step 5:
+
+    ```python
+    SESSION = "session-01"
+    DATA_ROOT = "data"         # the downloaded dataset; only read
+    OUTPUT_ROOT = "outputs"    # the files the notebook writes
+    ```
+
+    Build every path in the other cells from these variables, such as `Path(DATA_ROOT) / SESSION / "cells.csv"`. No other cell names a folder, and the notebook writes nothing into the data folder. Guidelines: [Keep file paths out of the notebooks](keep-file-paths-out-of-the-notebooks.md), which names this exception, and [Set the session in one parameters cell](set-the-session-in-one-parameters-cell.md).
+
+4. Add the type of each notebook to the Notebook metadata as in step 5. Use `batch` for a notebook that runs from the first cell to the last without you, `interactive` for one that needs you at the screen throughout, and `record` for one that shows how the data was made and reads files that are not shared, so that no reader can run it. If a notebook opens a desktop window, do step 6 as well. Guideline: [Tag the cells that need a desktop display](tag-the-cells-that-need-a-desktop-display.md).
+
+5. Write the lock file with the command of step 10. Guideline: [Record the exact versions in a lock file](record-the-exact-versions-in-a-lock-file.md).
+
+6. Create a folder `executed/`, and run each batch notebook once on the dataset, in the fresh environment:
+
+    ```bash
+    papermill notebooks/01_cell_positions.ipynb executed/01_cell_positions.ipynb -p DATA_ROOT /path/to/the/dataset
+    ```
+
+    papermill writes an executed copy to `executed/` and leaves the notebook file as it is, with `data` as its folder. This run is level 3 of [State how the notebooks were tested](state-how-the-notebooks-were-tested.md), which also says what the run log holds. Run an interactive notebook by hand to its last cell.
+
+7. Write `README.md` with the seven points of [Describe the notebooks in a README](describe-the-notebooks-in-a-readme.md). For each notebook, give its type, the files it reads and the files it writes. For a record notebook, say which of the files it reads are not shared.
+
+8. Check the notebooks with `nbshare check <folder>`; see [Checking without the template](#checking-without-the-template). Correct every finding that is an error. `nbshare` reports each file name in a notebook as `NB105`, a warning: on this route, a file name that is joined to `DATA_ROOT` or `OUTPUT_ROOT` is as intended.
+
+9. Publish the repository and get a DOI as in step 14. Guideline: [Archive the notebooks and give them a DOI](archive-the-notebooks-and-give-them-a-doi.md).
+
 ## 1. Create the repository
 
 ```bash

@@ -52,4 +52,4 @@ The names hint at which figure a notebook makes. Nothing says which data it need
 
 ## How to check
 
-The README passes when it answers each of the seven points, and a reader who follows only the README gets one notebook to run on the mini dataset.
+The README passes when it answers each of the seven points, and a reader who follows only the README gets one notebook to run on the mini dataset, or on the dataset when the repository has no mini dataset.
