@@ -7,6 +7,7 @@
   heading, and every folder under docs/prepare/ and docs/publish/ is a listed step.
 - Every other page in a step folder is a guideline: it has one top-level heading and the sections of
   templates/guideline.md, in the template's order. Further sections are allowed.
+- A page in a subfolder of a step folder is a guide, in the subfolder `guides/`, with one top-level heading.
 - Every entry of the tables in data/ has exactly the table's columns.
 - Every page under docs/ is in the `nav` of zensical.toml, and every `nav` entry is a page. A page left out of
   `nav` is built but cannot be reached from the sidebar, and the build reads a `nav` entry that is not a page
@@ -29,6 +30,7 @@ STEPS_FILE = ROOT / "data" / "steps.yaml"
 CONFIG_FILE = ROOT / "zensical.toml"
 EXCLUDED_DOCS = "_work-items"  # the folder `exclude_docs` of zensical.toml keeps out of the site
 PHASES = ("prepare", "publish")
+GUIDES_FOLDER = "guides"
 STEP_KEYS = {"id", "phase", "title"}
 FENCES = ("```", "~~~")
 
@@ -94,6 +96,19 @@ def check_guideline_pages():
     return problems
 
 
+def check_guide_pages():
+    problems = []
+    for phase in PHASES:
+        for page in sorted((DOCS_DIR / phase).glob("*/*/**/*.md")):
+            name = page.relative_to(ROOT)
+            step_folder = DOCS_DIR / phase / page.relative_to(DOCS_DIR / phase).parts[0]
+            if page.parent != step_folder / GUIDES_FOLDER:
+                problems.append(f"{name}: a page below a step folder is a guide and belongs in its `{GUIDES_FOLDER}/` folder")
+            elif len(headings(page, 1)) != 1:
+                problems.append(f"{name}: a guide has exactly one top-level heading, its title")
+    return problems
+
+
 def check_tables():
     problems = []
     for table in TABLES:
@@ -132,7 +147,7 @@ def check_nav():
 
 
 def main():
-    problems = check_steps() + check_guideline_pages() + check_tables() + check_nav()
+    problems = check_steps() + check_guideline_pages() + check_guide_pages() + check_tables() + check_nav()
     for problem in problems:
         print(problem)
     if problems:
