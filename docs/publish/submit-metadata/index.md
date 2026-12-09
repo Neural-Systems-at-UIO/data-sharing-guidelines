@@ -12,11 +12,13 @@ A dataset published through the EBRAINS Knowledge Graph is registered with metad
 
 ## Option 1: the Metadata Wizard
 
-Fill in the [EBRAINS Metadata Wizard](https://metadata-wizard-dev.apps.ebrains.eu/). It is a form for the minimal required metadata. What is entered, with any files that are uploaded in the form, is sent to the curation team when the form is submitted.
+The EBRAINS Metadata Wizard is a form for the minimal required metadata. What is entered, with any files that are uploaded in the form, is sent to the curation team when the form is submitted.
+
+Open the wizard from the step Submit metadata of your dataset in the [EBRAINS curation portal](https://curation.ebrains.eu/my). The link there carries the ticket number of the dataset, which the wizard needs to submit the metadata. If you cannot find your dataset in the portal, write to curation-support@ebrains.eu for the link.
 
 ## Option 2: the Knowledge Graph
 
-To give more than the minimal metadata, work directly in a private space of the Knowledge Graph. In the private space a provider can upload metadata, work with it, and link it to entries that are already public. Access is given when the curation process starts.
+To give more than the minimal metadata, work directly in a private space of the Knowledge Graph. In the private space a provider can upload metadata, work with it, and link it to entries that are already public. Access is given when the curation request is accepted.
 
 | Tool | What it is for |
 |---|---|
