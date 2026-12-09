@@ -154,7 +154,9 @@ Guideline: [Provide a mini dataset that the notebooks run on](provide-a-mini-dat
 python tools/check_notebooks.py
 ```
 
-This checks the tags and types of steps 5 and 6 and imports every package the notebooks use. It needs no data. Fix what it reports until the last line is `Level 1 passed.`
+This checks the tags and types of steps 5 and 6 and imports every package the notebooks use, except those of record notebooks. It needs no data. Fix what it reports until the last line is `Level 1 passed.`
+
+A cell that the check cannot read as Python, such as a `%%bash` cell, is listed under its notebook as `cell 4 was not parsed; its imports are not checked`. Add the packages that such a cell needs to `requirements.txt` yourself.
 
 ## 9. Run the notebooks on the mini dataset
 
@@ -170,7 +172,13 @@ Every batch notebook is run from the first cell to the last, without the cells t
 uv pip compile requirements.txt --universal --python-version 3.12 -o requirements-lock.txt
 ```
 
-Use the Python version you answered in step 1. The file records the exact version of every package for Linux, macOS and Windows. Write it again whenever you change `requirements.txt`.
+Use the Python version you answered in step 1. The file records the exact version of every package for Linux, macOS and Windows. Then install from it into the environment of step 3, so that the environment has the versions the file lists:
+
+```bash
+python -m pip install -r requirements-lock.txt
+```
+
+Whenever you change `requirements.txt`, write the lock file again and install from it again.
 
 Guideline: [Record the exact versions in a lock file](record-the-exact-versions-in-a-lock-file.md).
 
@@ -187,13 +195,13 @@ Commit everything, create a repository on GitHub and push to it. The workflow `N
 - level 1: steps 3 and 8 on Linux, macOS and Windows;
 - level 2: step 9 on Linux.
 
-Open the Actions tab of the repository. When both are green, enter the operating systems and the date in the table under "Tested" in the README.
+Open the Actions tab of the repository. A warning that names `requirements-lock.txt` means that the lock file is not in the repository and the workflow installed from `requirements.txt`; commit the file of step 10 and push again. When both are green, enter the operating systems and the date in the table under "Tested" in the README.
 
 Guideline: [State how the notebooks were tested](state-how-the-notebooks-were-tested.md).
 
 ## 13. Run once on the full dataset
 
-Before you publish, run every batch notebook once on the full dataset:
+Before you publish, install from the lock file as in step 10, so that the checksum of `requirements-lock.txt` in the run log names the versions that ran. Then run every batch notebook once on the full dataset:
 
 ```bash
 python tools/run_notebooks.py --level 3 --log
