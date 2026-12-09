@@ -20,6 +20,8 @@ When the file lists only what the notebooks import, the installer chooses the de
 
 Every environment file that is shared: `requirements.txt`, `environment.yml` and `pixi.toml`. Exact versions belong in a lock file; see [Record the exact versions in a lock file](record-the-exact-versions-in-a-lock-file.md).
 
+The exception is a record notebook, which shows how the data was made and reads files that are not shared; see [Tag the cells that need a desktop display](tag-the-cells-that-need-a-desktop-display.md). No reader can run it, so leave out the packages that only record notebooks import. They are packages of the step that made the data, such as the software of a microscope, and need not install on Linux, macOS and Windows.
+
 ## Example
 
 ```
@@ -49,7 +51,7 @@ A file of several hundred lines, exported on a Linux machine with a GPU. On a Ma
 
 List the imports of the notebooks and compare them with the file. `nbshare imports <folder>` prints the packages the notebooks import. The file passes when:
 
-1. every listed package is imported by a notebook or a helper module, or is needed to open and run notebooks;
+1. every listed package is imported by a batch or interactive notebook or a helper module, or is needed to open and run notebooks;
 2. no entry has an exact version or a build string;
 3. no entry is specific to one operating system or to GPUs.
 
