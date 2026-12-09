@@ -47,6 +47,8 @@ nav = [
     ] },
     { "Share notebooks" = [
       "prepare/share-notebooks/index.md",
+      "prepare/share-notebooks/guides/one-or-two-notebooks.md",
+      "prepare/share-notebooks/guides/three-or-more-notebooks.md",
       "prepare/share-notebooks/list-only-the-packages-the-notebooks-import.md",
       "prepare/share-notebooks/install-with-pip-unless-a-package-needs-conda.md",
       "prepare/share-notebooks/record-the-exact-versions-in-a-lock-file.md",

@@ -20,6 +20,8 @@ What a data type adds to a step goes on the data type's page under `docs/domains
 
 The `index.md` of a step folder is a guide for a person who carries out the step: numbered steps from the starting point to the result, with the commands or the choices of each, and a link to the guideline behind it. A step without guideline pages has a step page only.
 
+A step with more than one guide, such as one for one or two notebooks and one for more, keeps each guide in its own page in the folder `guides/` of the step, and its `index.md` says which guide to follow when and links to each. Add the guides to the `nav` of `zensical.toml` after the step's `index.md`. `tools/check_guidelines.py` reads a page in `guides/` as a guide, not as a guideline.
+
 Write each numbered step as a second-level heading that starts with its number and a full stop, such as `## 3. List the packages`. The site shows a run of such headings as steps: the number in a green circle, on a line down the left of the run. A second-level heading without a number, such as `## Before you start`, ends the run.
 
 The guideline pages hold the reasons and the checks. Say a thing once: the step page says what to do, and links to the guideline that says why.
