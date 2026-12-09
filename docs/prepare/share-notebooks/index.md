@@ -125,7 +125,7 @@ In the same panel, under Advanced Tools, add the type of the notebook to the Not
 "notebook_sharing": {"type": "batch"}
 ```
 
-Use `batch` for a notebook that runs from the first cell to the last without you, and `interactive` for one that needs you at the screen throughout.
+Use `batch` for a notebook that runs from the first cell to the last without you, `interactive` for one that needs you at the screen throughout, and `record` for one that shows how the data was made and reads files that are not shared, so that no reader can run it. A record notebook needs no `parameters` cell. The check of step 8 does not import what a record notebook imports, but it imports what every `.py` file in `notebooks/` imports: keep code that only a record notebook uses in that notebook.
 
 Guideline: [Set the session in one parameters cell](set-the-session-in-one-parameters-cell.md).
 
